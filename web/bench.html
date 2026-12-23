@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Sky of Knowledge: speed test</title>
+    <style>
+      html,
+      body {
+        margin: 0;
+        height: 100%;
+        overflow: hidden;
+        background: #05060a;
+        color: #dfe5f2;
+        font: 13px/1.45 system-ui, sans-serif;
+      }
+      canvas {
+        display: block;
+        position: fixed;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+      }
+      #panel {
+        position: fixed;
+        left: max(12px, env(safe-area-inset-left));
+        top: max(12px, env(safe-area-inset-top));
+        max-width: min(340px, calc(100vw - 24px));
+        padding: 10px 12px;
+        border-radius: 10px;
+        background: rgb(10 13 22 / 72%);
+      }
+      #readout {
+        margin: 0;
+        white-space: pre-wrap;
+        font: 12px/1.5 ui-monospace, monospace;
+      }
+      .row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        margin-top: 8px;
+      }
+      button {
+        min-height: 36px;
+        padding: 0 12px;
+        border: 1px solid rgb(255 255 255 / 18%);
+        border-radius: 8px;
+        background: rgb(255 255 255 / 6%);
+        color: inherit;
+        font: inherit;
+      }
+      button[aria-pressed='true'] {
+        background: rgb(255 255 255 / 22%);
+      }
+    </style>
+  </head>
+  <body>
+    <canvas id="sky"></canvas>
+    <section id="panel" aria-label="Speed test">
+      <p id="readout" role="status">Preparing 345,000 stars. This can take a while on a phone.</p>
+      <div class="row" id="cases" aria-label="What to run"></div>
+      <div class="row" id="ratios" aria-label="Sharpness"></div>
+    </section>
+    <script type="module" src="/src/bench.ts"></script>
+  </body>
+</html>
