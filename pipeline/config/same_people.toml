@@ -1,0 +1,98 @@
+# People who have two or more ids in DBLP. Each line lists the ids of one person, and the first id gives the
+# name and the DBLP address that are shown.
+#
+# This list is for clear cases only. Two ids are joined when at least two papers under each of them carry the
+# same ORCID and the names agree, or when a page about the person lists the jobs or papers under both ids. A
+# shared ORCID alone is not enough for very common names, because publishers sometimes attach it to the wrong
+# person. Ids with different names are left apart even with one ORCID: the person may have changed their name
+# and may not want the two linked.
+#
+# The public ORCID record of a person is such a page. It can list a paper of somebody else with the same name,
+# so the two ids must also share co-authors or a workplace.
+same = [
+    # One career at three employers. The university page lists the earlier jobs at IBM and JD.com.
+    ["61/5024-2", "61/5024-1", "61/5024-6"],
+    # The person's own page lists the earlier jobs, which are the institutions of the second id.
+    ["67/463-3", "67/463-4"],
+    # Same university, five co-authors in common, and the laboratory's page lists papers under both ids.
+    ["321/2398", "145/5966"],
+    # Same ORCID on the papers under each id. The numbers are how many papers carry it, out of how many here.
+    ["19/1924-75", "19/1924-192"],              # 19 of 23, 11 of 11, and 22 co-authors in common
+    ["161/3607", "367/7030"],                   # 18 of 32, 8 of 9
+    ["72/9541", "374/9271"],                    # 9 of 10, 7 of 7
+    ["201/3374", "403/0270"],                   # 7 of 11, 6 of 6
+    ["10/3520-11", "10/3520-6"],                # 6 of 12, 8 of 8
+    ["154/9676-1", "390/3710-3"],               # 11 of 11, 5 of 5
+    ["140/2812", "22/4295"],                    # 6 of 9, 4 of 5
+    ["372/2743", "25/10007-3"],                 # 4 of 7, 5 of 5
+    ["95/2309", "49/11453"],                    # 3 of 6, 5 of 5
+    ["89/5928", "99/4969"],                     # 6 of 9, 3 of 4
+    ["121/4752", "359/2038"],                   # 11 of 11, 3 of 3
+    ["160/4665", "59/6878"],                    # 8 of 10, 3 of 3
+    ["389/9080", "61/5957"],                    # 3 of 6, 3 of 4
+    ["24/4840", "278/7876"],                    # 10 of 16, 2 of 2
+    ["428/6438", "71/4476-2"],                  # 32 of 45, 2 of 2
+    ["00/6973-2", "00/6973-1"],                 # 2 of 5, 4 of 5, and the same university
+    ["25/3297", "85/10884"],                    # 2 of 10, 2 of 5
+    ["48/9229", "400/6734"],                    # 4 of 5, 2 of 2
+    ["264/7504", "01/4589"],                    # 2 of 3, 2 of 2
+    ["71/1027", "239/7667"],                    # 2 of 5, 2 of 2
+    ["329/6189", "159/2411"],                   # 3 of 3, 2 of 2
+    ["234/2691", "401/6112"],                   # 12 of 12, 2 of 2
+    ["217/9425", "236/6580"],                   # 2 of 2, 2 of 2
+    ["212/6252", "388/1227"],                   # 4 of 4, 2 of 4
+    ["283/7008", "263/4754"],                   # 4 of 8, 2 of 2
+    ["172/1726", "433/0528", "402/9882"],       # 13 of 15, 2 of 2, 2 of 2
+    ["314/5413", "153/6765"],                   # 8 of 9, 2 of 2
+    ["01/11301", "402/9933"],                   # 6 of 8, 2 of 2
+    ["09/5601", "49/7377"],                     # 3 of 3, 2 of 2, and the same university
+    ["01/2095-11", "01/2095-7"],                # 4 of 8, 2 of 4, and the ORCID record lists both workplaces
+    ["143/1305-10", "143/1305-5"],              # 4 of 6, 3 of 3
+    ["257/4321-6", "257/4321-1"],               # 3 of 3, 2 of 2
+    ["119/3616", "371/3073"],                   # 2 of 12, 3 of 4, and the same university
+    # The person's own page lists papers or jobs under both ids.
+    ["181/2854-30", "181/2854-37"],             # papers under both, 31 co-authors in common
+    ["50/2484-45", "50/2484-59"],               # university and company of both, 33 co-authors in common
+    ["207/9749", "160/5349"],                   # papers under both, and the same two universities
+    ["81/3569-1", "446/3987"],                  # the site of a paper under the second id links there
+    ["271/4485", "02/7933-2"],                  # papers under both, on the company's page
+    ["357/1937", "98/356-9"],                   # papers under both, 13 co-authors in common
+    ["180/2805", "395/5351"],                   # papers under both, 5 co-authors in common
+    ["159/7655-2", "418/2451"],                 # papers under both, 3 co-authors in common
+    # The ORCID record lists papers under each id. The numbers are how many it lists, out of how many here.
+    ["50/3402-115", "50/3402-61", "50/3402-130"],  # 30 of 34, 4 of 4, 2 of 6
+    ["119/3234-3", "355/7664-21"],              # 12 of 14, 6 of 8, 7 co-authors in common
+    ["49/67-1", "49/67-42"],                    # 11 of 14, 3 of 4, 9 co-authors in common
+    ["29/5255-3", "324/1666"],                  # 11 of 12, 3 of 5, 5 co-authors in common
+    ["29/4302", "34/9606"],                     # 9 of 9, 5 of 5, same university
+    ["119/3549", "218/1073"],                   # 6 of 6, 3 of 6, same company
+    ["324/4830", "405/7576"],                   # 2 of 2, 4 of 4, same university
+    ["67/4721", "135/4476"],                    # 94 of 108, 1 of 1, a co-author in common
+    ["55/5814", "355/0417"],                    # 69 of 83, 1 of 1, same university
+    ["16/3823-2", "16/3823-6"],                 # 55 of 72, 1 of 1, same university
+    ["26/5664", "330/9015"],                    # 37 of 44, 1 of 1, same university
+    ["213/7387-4", "218/2199"],                 # 12 of 31, 1 of 1, 3 co-authors in common
+    ["62/150", "317/5016"],                     # 11 of 20, 1 of 2, same institute
+    ["230/4285", "234/0071"],                   # 8 of 10, 1 of 1, same university
+    ["288/2398", "376/1802"],                   # 7 of 8, 1 of 1, same university
+    ["56/5611", "169/9129"],                    # 6 of 7, 1 of 1, 3 co-authors in common
+    ["72/1760-4", "72/1760-12"],                # 6 of 7, 1 of 2, same university
+    ["06/721-5", "435/3799"],                   # 5 of 7, 1 of 1, same university
+    ["267/5288", "364/2161"],                   # 4 of 4, 1 of 1, both workplaces
+    ["127/0456", "116/3498"],                   # 3 of 3, 1 of 1, same university
+    ["238/1861-1", "421/8719"],                 # 3 of 3, 1 of 1, both workplaces
+    ["339/0078", "373/2159"],                   # 2 of 2, 1 of 1, same university
+    ["56/8283", "359/5542"],                    # 2 of 2, 1 of 1, a co-author in common
+    ["95/1079-1", "95/1079-5"],                 # 2 of 2, 1 of 1, same company
+    ["122/0524", "408/7548"],                   # 2 of 6, 1 of 1, same hospital
+    ["146/0315-1", "146/0315-2"],               # 2 of 5, 1 of 1, same university
+    ["372/1291", "268/1849"],                   # 1 of 8, 2 of 2, both universities
+    ["219/6025-1", "413/6942"],                 # 1 of 2, 1 of 1, 6 co-authors in common
+    ["261/1772", "397/5928"],                   # 1 of 2, 1 of 1, both universities
+    ["339/2676", "252/7878"],                   # 1 of 2, 1 of 1, both workplaces
+    ["370/4621", "446/5308"],                   # 1 of 5, 1 of 1, same university
+    ["372/1879", "440/3979"],                   # 1 of 1, 1 of 1, same university
+    ["395/7301", "234/3687"],                   # 1 of 1, 1 of 1, same university
+    ["219/5727", "359/7754"],                   # 1 of 1, 1 of 1, same university
+    ["362/2197", "260/0289"],                   # 1 of 1, 1 of 1, both workplaces
+]

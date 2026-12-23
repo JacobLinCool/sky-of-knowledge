@@ -1,0 +1,292 @@
+# How the institutions of DBLP are read: which ones say where a person works, which links are mistakes, and
+# which names are shown. The id is the end of the DBLP address: https://dblp.org/inst/11/711
+#
+# DBLP finds institutions by comparing words. A short or common name is often linked to the wrong entry, and
+# one paper is often linked to a wrong and a right entry at once. `uv run skymap report` lists institutions
+# whose people write mostly with one other country, which is where most mistakes show up.
+
+# Companies with labs in several countries. DBLP gives such a company one country, or has an entry for each
+# country and links people to all of them. A company listed here never decides a person's country; the other
+# institutions of the person do. All ids of an entry are shown as one company under its current name. Research
+# centres with one address, such as Microsoft Research Asia, are separate entries in DBLP and not listed here.
+# Companies with several countries in DBLP (Huawei, Intel and others) need no entry.
+company = [
+    { name = "Google", ids = ["11/711"] },
+    { name = "Google DeepMind", ids = ["12/573"] },
+    { name = "Microsoft", ids = ["11/720"] },
+    { name = "Microsoft Research", ids = ["11/699", "12/064"] },  # 12/064 is Cambridge, most people are not
+    { name = "Meta", ids = ["11/774", "12/486", "12/716"] },      # 12/486 is Israel, 12/716 a health firm
+    { name = "Amazon", ids = ["12/118", "12/726"] },              # 12/726 is Germany
+    { name = "IBM", ids = ["11/852", "11/698"] },                 # 11/698 is Watson, for all IBM Research
+    { name = "Nvidia", ids = ["11/851"] },
+    { name = "Adobe", ids = ["11/849"] },
+    { name = "Yahoo", ids = ["11/749"] },
+    { name = "Qualcomm", ids = ["11/728", "12/572"] },            # 12/572 is another company
+    { name = "Motorola", ids = ["11/780"] },
+    { name = "Oracle", ids = ["11/765"] },
+    { name = "Cisco", ids = ["11/772"] },
+    { name = "Hewlett-Packard", ids = ["12/022"] },
+    { name = "Texas Instruments", ids = ["12/034"] },
+    { name = "AMD", ids = ["12/593"] },
+    { name = "Synopsys", ids = ["11/738", "12/725"] },            # 12/725 is Switzerland
+    { name = "General Motors", ids = ["12/559"] },
+    { name = "General Electric", ids = ["12/171"] },
+    { name = "InterDigital", ids = ["12/547"] },
+    { name = "Mentor Graphics", ids = ["12/619"] },               # DBLP links them to Mentor Technologies
+    { name = "Disney", ids = ["12/690"] },
+    { name = "Samsung", ids = ["11/766", "2/184"] },              # 2/184 is a Canadian institute, SAIT
+    { name = "Naver", ids = ["12/246"] },
+    { name = "Tencent", ids = ["12/029"] },
+    { name = "Alibaba", ids = ["12/039", "12/241"] },             # 12/241 is the United States
+    { name = "Baidu", ids = ["12/082"] },
+    { name = "JD.com", ids = ["12/201"] },
+    { name = "SenseTime", ids = ["12/669"] },                     # DBLP links its people to Group Sense
+    { name = "Mitsubishi Electric", ids = ["12/026"] },
+    { name = "NEC", ids = ["12/009"] },
+    { name = "Fujitsu", ids = ["11/803", "12/671"] },             # 12/671 is Hong Kong
+    { name = "Toshiba", ids = ["12/007"] },
+    { name = "Panasonic", ids = ["12/086"] },
+    { name = "Canon", ids = ["12/252"] },                         # DBLP has only the United States
+    { name = "Honda", ids = ["12/527"] },
+    { name = "Nokia", ids = ["12/224", "12/119"] },               # 12/119 is the United States
+    { name = "Ericsson", ids = ["12/164"] },
+    { name = "Bosch", ids = ["12/205"] },
+    { name = "Siemens", ids = ["11/798"] },
+    { name = "SAP", ids = ["11/727"] },
+    { name = "Infineon", ids = ["12/156"] },
+    { name = "ABB", ids = ["12/628"] },
+    { name = "Philips", ids = ["12/041", "12/272", "12/316"] },   # Netherlands, Finland, United States
+    { name = "Technicolor", ids = ["12/640"] },
+    { name = "Orange", ids = ["12/076"] },
+    { name = "Alcatel-Lucent", ids = ["12/141"] },
+    { name = "Toyota Technological Institute", ids = ["2/371"] }, # Nagoya and Chicago share this entry
+]
+
+# Institutions with people of their own, but also with links of many people from elsewhere. Such a link counts
+# only for a person with another institution in the same country: at least three papers there, or as many as
+# here.
+doubtful = [
+    "1/056",   # Stockholm School of Economics, for a school of the Chinese University of Hong Kong, Shenzhen
+    "1/236",   # Trinity College in Toronto, for the ones in Dublin and Hartford
+    "1/238",   # Salisbury University, for people in Salisbury, Australia
+    "1/298",   # Institute for Advanced Study, for institutes of that name at several universities in Asia
+    "1/517",   # Rhode Island College, for an institute in Athens
+    "1/932",   # Limerick Institute of Technology, for groups called LIT in Linz and Warsaw
+    "2/026",   # University of Guam, for people whose co-authors are in England
+    "2/020",   # Institute of Technology Sligo, for institutes of technology in China and Europe
+    "2/286",   # Florida Institute of Technology and
+    "11/768",  # Fraunhofer Institute for Applied Information Technology, both called FIT
+    "2/520",   # Shanghai Institute of Technology, for a Fraunhofer institute in Darmstadt, both called SIT
+    "2/888",   # Institute of Engineering in Nepal, for many institutes and military colleges of engineering
+    "3/122",   # Nova Southeastern University, for Universidade Nova de Lisboa and others called Nova
+    "3/426",   # National University of Science and Technology in Moscow, for one in Bucharest
+    "3/788",   # Institute of Mathematical Sciences in Chennai, for institutes of that name elsewhere
+    "4/339",   # University of Rio Grande in Ohio, for the ones in the south of Brazil
+    "4/534",   # Central Electrochemical Research Institute, for the research council CSIR in Pretoria
+    "5/093",   # International University in Cambodia, for the ones in Ho Chi Minh City and Cairo
+    "5/213",   # Karachi Institute of Economics and Technology, for people of institutes in India
+    "5/956",   # Universitat d'Andorra, for a paper from the United States
+    "6/519",   # Korea University of Science and Technology, for one in Wrocław and others
+    "7/067",   # Asian College of Technology, for the Australian National University
+    "7/303",   # Escuela Politécnica del Ejército in Ecuador, for people whose co-authors are elsewhere
+    "8/069",   # Information Technology Institute in Cairo, for institutes of that name elsewhere
+    "8/414",   # National University of Science and Technology in Zimbabwe, for others of that name
+    "9/373",   # University of Natural Science in North Korea, for the one in Ho Chi Minh City
+    "10/736",  # China University of Science and Technology in Taiwan, for universities in China
+    "12/147",  # Instituto de Telecomunicações, for faculties of information technology and others called IT
+    "12/172",  # Institute of Computing Technology in Beijing, for institutes of information technology
+    "12/180",  # Institute of Informatics in Bratislava, for institutes of that name in Prague and elsewhere
+    "12/280",  # Artificial Intelligence Research Institute near Barcelona, for ones in Vienna and Moscow
+    "12/488",  # Institute of Microelectronics in Singapore, for institutes of that name elsewhere
+    "12/507",  # Institute of Mathematics in Warsaw and
+    "12/688",  # Institute of Mathematics in Prague, both for institutes of that name elsewhere
+    "12/576",  # Artificial Intelligence in Medicine, for departments of that name everywhere
+]
+
+# A branch with its own entry and staff. Its country is used, and the name of the company is shown.
+[branches]
+"12/074" = "12/026"            # Mitsubishi Group in Japan, for people of Mitsubishi Electric
+"12/238" = "12/026"            # Mitsubishi Electric in the United States
+"12/370" = "12/397"            # China Telecom
+"12/494" = "12/224"            # Nokia in Germany
+"12/501" = "12/156"            # Infineon in Austria
+"12/529" = "12/171"            # General Electric, its research centre in Niskayuna
+"12/575" = "12/224"            # Nokia in France
+"12/579" = "12/007"            # Toshiba in the United Kingdom
+"12/613" = "11/803"            # Fujitsu in the United States
+"12/662" = "12/164"            # Ericsson in Canada
+"12/663" = "12/527"            # Honda in Germany
+"12/717" = "12/224"            # Nokia in China
+
+# Names to show instead of those in DBLP.
+[names]
+"5/193" = "Soka University"
+"5/706" = "Vietnam National University, Ho Chi Minh City"
+"11/754" = "AT&T"
+"12/011" = "NTT"
+"12/168" = "Honeywell"
+"12/397" = "China Telecom"
+"12/424" = "Analog Devices"
+"12/426" = "Deutsche Telekom"
+"12/443" = "Shanghai Fudan Microelectronics"
+"12/446" = "Vodafone"
+"12/457" = "NXP"
+"12/460" = "Piaggio"
+"12/479" = "China Unicom"
+"12/513" = "Aselsan"
+"12/542" = "ZTE"
+"12/596" = "Lockheed Martin"
+"12/601" = "Boeing"
+"12/622" = "Xilinx"
+"12/634" = "GlobalFoundries"
+"12/648" = "Holst Centre"
+"12/720" = "Ferrari"
+
+# Institutions whose country in DBLP is missing, double, or wrong for nearly all their people.
+[home_country]
+"12/449" = "Taiwan"            # MediaTek: DBLP gives three countries, most of its people are in Taiwan
+"7/219" = "China"              # Eastern Institute of Technology: people in Ningbo, not in New Zealand
+"8/837" = "Japan"              # Future University: people in Hakodate, not in Sudan
+"1/333" = "United Kingdom"     # University of Kent
+"4/620" = "India"              # National Institute of Technology Hamirpur
+"5/951" = "Macao"              # Macau University of Science and Technology
+"8/366" = "Macao"              # University of Saint Joseph
+"8/841" = "Macao"              # Macau Polytechnic Institute
+"5/193" = "Japan"              # Soka University: DBLP has only the one in California
+"8/034" = "Qatar"              # Northwestern University in Qatar
+"12/348" = "France"            # Université Fédérale de Toulouse
+"12/374" = "Belgium"           # iMinds
+"12/477" = "Germany"           # Daimler: most of its people work with others in Germany
+"12/498" = "Spain"             # Telefonica Research and Development
+"12/533" = "France"            # LAGIS, a laboratory in Lille
+"12/570" = "France"            # LIMSI, a laboratory in Orsay
+"12/594" = "Italy"             # Institute of Intelligent Systems for Automation, in Bari
+"12/706" = "France"            # Le2i, a laboratory in Dijon
+
+# Links that nearly always mean another institution. An empty value drops the link: it means no institution,
+# or DBLP links nearly all the same papers to the right one as well.
+[read_as]
+"1/391" = "4/259"              # Augsburg College: the University of Augsburg
+"2/346" = "11/800"             # College of New Rochelle: the National Research Council of Italy, CNR
+"2/553" = "1/217"              # Ottawa University in Kansas: the University of Ottawa
+"2/622" = "1/019"              # John Brown University: Brown University
+"3/079" = "1/153"              # King University: Peking University
+"3/326" = "1/065"              # California University of Pennsylvania: the University of Pennsylvania
+"5/533" = "2/470"              # Southeast University in Bangladesh: the one in Nanjing
+"9/401" = "8/422"              # Bridge University: the University of Cambridge
+"12/065" = "7/285"             # Harvard University Press: Harvard University
+"12/068" = "12/312"            # Shandong Institute of Automation: the Institute of Automation in Beijing
+"12/199" = "1/042"             # IIT@MIT: MIT
+"12/391" = "4/858"             # Université de Bourgogne: the same university, with a country
+"12/404" = "1/078"             # California Southern University: the University of Southern California
+"12/463" = "1/169"             # Rutgers in the Netherlands: Rutgers University
+"12/473" = "1/066"             # Science Oxford: the University of Oxford
+"12/618" = "1/042"             # Moscow Institute of Thermal Technology: MIT
+"12/629" = "2/831"             # Korea Post: Pohang University of Science and Technology, POSTECH
+"12/695" = "12/399"            # ShangHai JiAi Genetics: Shanghai Artificial Intelligence Laboratory
+"12/698" = "1/078"             # Creative Technologies: an institute of the University of Southern California
+"1/580" = ""                   # Chadron State College, for schools and departments called CSC
+"2/013" = ""                   # Red River College, for groups and companies called RRC
+"2/195" = ""                   # California Maritime Academy, for several groups called CMA or CMRE
+"2/250" = ""                   # Somali National University, for Seoul National University
+"2/434" = ""                   # Quincy University, for people in Hong Kong
+"2/611" = ""                   # La Cité collégiale, for City University and City College
+"2/667" = ""                   # University of Asia and the Pacific, for research centres called CRC
+"3/465" = ""                   # San Francisco Bay University, for Northwestern Polytechnical University
+"4/298" = ""                   # Institute of Finance and Economics in Mongolia, for universities in China
+"4/833" = ""                   # Queens University in Dhaka, for people in Canada and the United States
+"5/320" = ""                   # Georgia Tech College of Architecture, for colleges in China
+"5/691" = ""                   # Hawaii Tokai International College, for a centre in Chennai
+"7/729" = ""                   # Remote Sensing Center, for centres of that name everywhere
+"8/853" = ""                   # Asian Institute of Maritime Studies, for institutes called AIMS
+"8/878" = ""                   # College of Health Sciences in Bahrain, for colleges of universities elsewhere
+"8/899" = ""                   # Tubman University, for colleges in Japan
+"9/066" = ""                   # Institut Charles Sadron, for institutes called ICS
+"9/190" = ""                   # International Business School, for the Institute for Basic Science
+"9/312" = ""                   # Universidad del Noreste, for the two universities called Northeastern
+"9/321" = ""                   # Applied Science University, for schools of applied science
+"9/383" = ""                   # International University of the Caribbean, for the University of Illinois
+"9/425" = ""                   # a Portuguese college, for a Fraunhofer institute in Stuttgart
+"9/545" = ""                   # a college of Florida State University, for colleges in China
+"10/271" = ""                  # Holy Trinity College of General Santos City, for the company HTC
+"10/418" = ""                  # a university in Siedlce, for people of several companies
+"11/550" = ""                  # Manipal International University, for people in Montreal
+"12/002" = ""                  # Ministry of Education of China: laboratories it pays for at universities
+"12/067" = ""                  # Ministry of Industry and Information Technology of China, the same
+"12/071" = ""                  # a centre for information technology in agriculture, for Tsinghua University
+"12/282" = ""                  # Computing Center, for computing centres everywhere
+"12/369" = ""                  # Robotics Research, a phrase in the names of many departments
+"12/385" = ""                  # Engineering Systems, the same
+"12/393" = ""                  # Decision Systems, the same
+"12/396" = ""                  # Decision Sciences, the same
+"12/412" = ""                  # Signal Processing, the same
+"12/422" = ""                  # Software in Spain, the same
+"12/434" = ""                  # Embedded Systems, the same
+"12/567" = ""                  # Innovation Engineering, the same
+"12/660" = ""                  # Intelligent Systems Research, the same
+"12/692" = ""                  # Software in Germany, the same
+"12/704" = ""                  # Network Technologies, the same
+"12/431" = ""                  # Menlo School, for companies in Menlo Park
+"12/472" = ""                  # Williams, a family name
+"12/508" = ""                  # Kootenay Association for Science & Technology, for KAIST
+"12/518" = ""                  # IEEE: its members work elsewhere
+"12/552" = ""                  # Imaging Center, for imaging centres everywhere
+"12/642" = ""                  # Human Media, for a laboratory in Canada
+"12/731" = ""                  # Switch, for a laboratory of switching technology in Beijing
+
+# DBLP reads short names such as IIT, IIS or USI as two institutions and links papers to both. The first
+# institution is dropped for a person who has at least as many papers with one of those after it.
+[wrong_links]
+"1/158" = [                    # Illinois Institute of Technology, for the Indian Institutes of Technology
+    "1/034", "1/265", "1/496", "1/546", "1/879", "11/602", "11/613", "12/035", "12/294", "3/651",
+    "5/143", "5/853", "7/436", "7/482", "7/495", "7/496", "7/497", "7/498", "7/521", "8/687",
+    "1/249",                   # and for the Technion, the Israel Institute of Technology
+]
+"1/022" = ["1/278", "5/362"]   # Columbia University, for British Columbia and the University of Toronto
+"1/063" = ["9/595"]            # University of Michigan, for its joint institute in Shanghai
+"1/101" = ["5/358"]            # York University, for New York University
+"1/118" = ["3/469"]            # Carnegie Mellon University, for its partner University of Madeira
+"1/198" = ["7/931"]            # Australian Catholic University, for Abilene Christian University
+"1/227" = ["4/779"]            # Monash University, for its campus in Malaysia
+"1/237" = ["6/025"]            # University of Liverpool, for Xi'an Jiaotong-Liverpool University
+"1/239" = ["1/943"]            # Open University, for the one in Israel
+"1/438" = ["3/580"]            # University of Southern Indiana, for the University of Lugano
+"1/452" = ["11/304", "12/485", "12/089"] # Chinese University of Hong Kong, for ones in Shenzhen
+"1/454" = ["7/198"]            # Hong Kong Baptist University, for its university in Zhuhai
+"1/716" = ["8/375"]            # City University of Seattle, for City University of Hong Kong
+"1/845" = ["7/475", "1/634"]   # University of Maryland in Baltimore, for College Park and UMBC
+"12/076" = ["2/877"]           # Orange, for Chapman University in the city of Orange
+"12/147" = ["3/347"]           # Instituto de Telecomunicações, for the IT University of Copenhagen
+"12/152" = ["9/595"]           # Shandong Jiaotong University, for Shanghai Jiao Tong University
+"12/189" = ["2/912"]           # Hefei University, for HU University of Applied Sciences Utrecht
+"12/300" = ["12/430", "3/256"] # Institute of Information Science, for Fraunhofer IIS
+"12/312" = ["2/749"]           # Institute of Automation in Beijing, for the one in Bremen
+"2/263" = ["3/347"]            # Istanbul Technical University, for the IT University of Copenhagen
+"2/406" = ["3/256"]            # Florida Atlantic University, for the University of Erlangen-Nuremberg
+"2/616" = ["6/685"]            # Instituto Superior Técnico, for IST Austria
+"5/358" = ["9/804", "9/806"]   # New York University, for its universities in Abu Dhabi and Shanghai
+"1/060" = ["1/064"]            # Seattle University, for the University of Washington in Seattle
+"1/128" = ["1/421"]            # Amherst College, for the University of Massachusetts Amherst
+"2/006" = ["1/076"]            # University of San Diego, for the University of California, San Diego
+"2/060" = ["7/519"]            # Soochow University in Taiwan, for the one in Suzhou
+"2/595" = ["4/379"]            # University of Tennessee at Chattanooga, for UTC in Compiègne
+"3/922" = ["7/615"]            # National Defense University, for the one in Changsha
+"4/839" = ["2/492"]            # National University of Mongolia, for Inner Mongolia University
+"6/062" = ["1/125"]            # Gaston Berger University, for Washington University in St. Louis
+"7/297" = ["1/282"]            # Northwestern University in the Philippines, for the one in Illinois
+"11/723" = ["12/141", "12/224"] # Bell Laboratories, for its later owners with labs in several countries
+"12/405" = ["12/312"]          # Institute of Automation in Dresden, for the one in Beijing
+"12/488" = ["12/349"]          # Institute of Microelectronics in Singapore, for the one in Beijing
+
+# DBLP name = name shown on the page. Names that are not listed are shown as they are.
+[country_names]
+"Aland Islands" = "Åland Islands"
+"Democratic Republic of the Congo" = "DR Congo"
+"Macedonia" = "North Macedonia"
+"People's Republic of China" = "China"
+"Republic of Ireland" = "Ireland"
+"Russian Federation" = "Russia"
+"Slovak Republic" = "Slovakia"
+"Swaziland" = "Eswatini"
+"Syrian Arab Republic" = "Syria"
+"United States of America" = "United States"
