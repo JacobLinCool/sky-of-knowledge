@@ -1,0 +1,433 @@
+# Fields and venues in display order. A venue key is the DBLP stream name.
+# workshop_is_main: the official name contains "Workshop", so that word does not mark a side event.
+# page_numbers: also fetch the page numbers of its papers, to find short reports inside a main volume.
+
+[[field]]
+key = "nlp"
+name = "NLP"
+
+[[field]]
+key = "ml"
+name = "Machine Learning"
+
+[[field]]
+key = "vision"
+name = "Computer Vision"
+
+[[field]]
+key = "speech"
+name = "Speech & Audio"
+
+[[field]]
+key = "hci"
+name = "HCI"
+
+[[venue]]
+key = "conf/acl"
+name = "ACL"
+field = "nlp"
+
+[[venue]]
+key = "conf/emnlp"
+name = "EMNLP"
+field = "nlp"
+
+[[venue]]
+key = "conf/naacl"
+name = "NAACL"
+field = "nlp"
+
+[[venue]]
+key = "conf/eacl"
+name = "EACL"
+field = "nlp"
+
+[[venue]]
+key = "conf/aacl"
+name = "AACL"
+field = "nlp"
+
+[[venue]]
+key = "conf/ijcnlp"
+name = "IJCNLP"
+field = "nlp"
+
+[[venue]]
+key = "conf/coling"
+name = "COLING"
+field = "nlp"
+
+[[venue]]
+key = "conf/conll"
+name = "CoNLL"
+field = "nlp"
+
+[[venue]]
+key = "conf/lrec"
+name = "LREC"
+field = "nlp"
+
+[[venue]]
+key = "conf/nips"
+name = "NeurIPS"
+field = "ml"
+
+[[venue]]
+key = "conf/icml"
+name = "ICML"
+field = "ml"
+
+[[venue]]
+key = "conf/iclr"
+name = "ICLR"
+field = "ml"
+
+[[venue]]
+key = "conf/aistats"
+name = "AISTATS"
+field = "ml"
+
+[[venue]]
+key = "conf/uai"
+name = "UAI"
+field = "ml"
+
+[[venue]]
+key = "conf/colt"
+name = "COLT"
+field = "ml"
+
+[[venue]]
+key = "conf/cvpr"
+name = "CVPR"
+field = "vision"
+
+[[venue]]
+key = "conf/iccv"
+name = "ICCV"
+field = "vision"
+
+[[venue]]
+key = "conf/eccv"
+name = "ECCV"
+field = "vision"
+
+[[venue]]
+key = "conf/wacv"
+name = "WACV"
+field = "vision"
+
+[[venue]]
+key = "conf/bmvc"
+name = "BMVC"
+field = "vision"
+
+[[venue]]
+key = "conf/accv"
+name = "ACCV"
+field = "vision"
+
+[[venue]]
+key = "conf/3dim"
+name = "3DV"
+field = "vision"
+
+[[venue]]
+key = "conf/icassp"
+name = "ICASSP"
+field = "speech"
+
+[[venue]]
+key = "conf/interspeech"
+name = "Interspeech"
+field = "speech"
+
+[[venue]]
+key = "conf/eurospeech"
+name = "Eurospeech"
+field = "speech"
+
+[[venue]]
+key = "conf/asru"
+name = "ASRU"
+field = "speech"
+workshop_is_main = true
+
+[[venue]]
+key = "conf/slt"
+name = "SLT"
+field = "speech"
+workshop_is_main = true
+
+[[venue]]
+key = "conf/waspaa"
+name = "WASPAA"
+field = "speech"
+workshop_is_main = true
+
+[[venue]]
+key = "conf/ismir"
+name = "ISMIR"
+field = "speech"
+
+[[venue]]
+key = "conf/odyssey"
+name = "Odyssey"
+field = "speech"
+workshop_is_main = true
+
+[[venue]]
+key = "conf/ssw"
+name = "SSW"
+field = "speech"
+workshop_is_main = true
+
+[[venue]]
+key = "conf/dcase"
+name = "DCASE"
+field = "speech"
+workshop_is_main = true
+
+[[venue]]
+key = "conf/iscslp"
+name = "ISCSLP"
+field = "speech"
+
+[[venue]]
+key = "conf/chi"
+name = "CHI"
+field = "hci"
+page_numbers = true
+
+[[venue]]
+key = "conf/uist"
+name = "UIST"
+field = "hci"
+page_numbers = true
+
+[[venue]]
+key = "conf/cscw"
+name = "CSCW"
+field = "hci"
+page_numbers = true
+
+[[venue]]
+key = "conf/ACMdis"
+name = "DIS"
+field = "hci"
+page_numbers = true
+
+[[venue]]
+key = "conf/iui"
+name = "IUI"
+field = "hci"
+page_numbers = true
+
+[[venue]]
+key = "conf/huc"
+name = "UbiComp"
+field = "hci"
+page_numbers = true
+
+[[venue]]
+key = "journals/imwut"
+name = "IMWUT"
+field = "hci"
+
+[[venue]]
+key = "journals/pacmhci"
+name = "PACMHCI"
+field = "hci"
+
+[[venue]]
+key = "conf/assets"
+name = "ASSETS"
+field = "hci"
+page_numbers = true
+
+[[venue]]
+key = "conf/tei"
+name = "TEI"
+field = "hci"
+page_numbers = true
+
+[[venue]]
+key = "conf/mhci"
+name = "MobileHCI"
+field = "hci"
+page_numbers = true
+
+[[venue]]
+key = "conf/hri"
+name = "HRI"
+field = "hci"
+page_numbers = true
+
+# Conferences outside the list above whose papers appear in PACMHCI. They are used for names and dates only.
+[journal_conferences]
+"conf/chiplay" = "CHI PLAY"
+"conf/eics" = "EICS"
+"conf/etra" = "ETRA"
+"conf/group" = "GROUP"
+"conf/tabletop" = "ISS"
+
+# Volumes whose title gives the wrong idea of what they are. The other volumes follow the words in the title.
+[volume_types]
+# Main conferences from the years when they were still called workshops.
+"conf/aistats/1995" = "main"
+"conf/aistats/1997" = "main"
+"conf/aistats/1999" = "main"
+"conf/aistats/2001" = "main"
+"conf/aistats/2003" = "main"
+"conf/aistats/2005" = "main"
+"conf/colt/1988" = "main"
+"conf/colt/1989" = "main"
+"conf/colt/1990" = "main"
+"conf/colt/1991" = "main"
+"conf/conll/1999" = "main"
+"conf/conll/2001" = "main"
+"conf/icml/1989" = "main"
+"conf/icml/1991" = "main"
+"conf/icml/1992" = "main"
+"conf/iui/1993" = "main"
+"conf/wacv/1992" = "main"
+"conf/wacv/1994" = "main"
+"conf/wacv/1996" = "main"
+"conf/wacv/1998" = "main"
+"conf/wacv/2000" = "main"
+"conf/wacv/2002" = "main"
+"conf/wacv/2007" = "main"
+"conf/wacv/2008" = "main"
+"conf/wacv/2009" = "main"
+"conf/wacv/2011" = "main"
+"conf/wacv/2012" = "main"
+"conf/wacv/2013" = "main"
+# The DARPA speech and language meetings that became the HLT conference.
+"conf/hlt/1986" = "main"
+"conf/naacl/1989-1" = "main"
+"conf/naacl/1989-2" = "main"
+"conf/naacl/1990" = "main"
+"conf/naacl/1991" = "main"
+"conf/naacl/1992" = "main"
+"conf/naacl/1993" = "main"
+"conf/naacl/1994" = "main"
+# Main conferences that name a second, joint workshop.
+"conf/colt/2003" = "main"
+"conf/conll/2000" = "main"
+"conf/wacv/2005" = "main"  # about two thirds of the papers; the rest are from the motion workshop
+# Side volumes that do not say so.
+"conf/chi/1992p" = "companion"
+"conf/chi/1998a" = "companion"
+"conf/chi/2002cs" = "companion"
+"conf/cscw/2002video" = "companion"
+"conf/cscw/2023c" = "companion"
+"conf/huc/2020ap" = "companion"
+"conf/huc/2021ap" = "companion"
+"conf/iclr/2023tiny" = "companion"
+"conf/iclr/2024tiny" = "companion"
+"conf/3dim/2014-2" = "workshop"
+"conf/cvpr/2024medsam" = "workshop"
+"conf/cvpr/2025medsegfm" = "workshop"
+"conf/eacl/1997ra" = "workshop"
+"conf/eacl/2021hackershop" = "workshop"
+"conf/icml/2010ltr" = "workshop"
+"conf/lrec/2010legal" = "workshop"
+"conf/nips/2009mscts" = "workshop"
+"conf/nips/2022cellseg" = "workshop"
+# "Workshops and Demonstrations": nearly all of their papers are workshop papers.
+"conf/eccv/2012w1" = "workshop"
+"conf/eccv/2012w2" = "workshop"
+"conf/eccv/2012w3" = "workshop"
+
+# Some proceedings print demos, posters, late-breaking reports, videos and workshop summaries in the same
+# volume as the full papers. These become companion papers. Decided by hand from the page numbers and the
+# titles, and only where at least about ten such reports are in the volume. A volume is not listed if its
+# short papers went through the same review as the long ones, such as HRI 2024, TEI 2007 to 2009 and the
+# technical notes of CHI.
+# from, to: first and last page of the part with the reports, or article number if DBLP has "47:1-47:15".
+# most_pages: only papers with at most this many pages. An entry without page numbers is a session heading.
+[short_reports]
+"conf/ACMdis/2004" = { from = 309, most_pages = 1 }
+"conf/ACMdis/2006" = { from = 341 }
+"conf/ACMdis/2012" = { from = 789 }
+"conf/assets/2005" = { most_pages = 2 }
+"conf/assets/2006" = { most_pages = 2 }
+"conf/assets/2007" = { most_pages = 2 }
+"conf/assets/2008" = { most_pages = 2 }
+"conf/assets/2009" = { most_pages = 2 }
+"conf/assets/2010" = { most_pages = 2 }
+"conf/assets/2011" = { most_pages = 2 }
+"conf/assets/2012" = { most_pages = 2 }
+"conf/assets/2013" = { most_pages = 3 }
+"conf/assets/2014" = { most_pages = 3 }
+"conf/assets/2015" = { most_pages = 3 }
+"conf/assets/2016" = { most_pages = 3 }
+"conf/assets/2017" = { most_pages = 3 }
+"conf/assets/2018" = { most_pages = 4 }
+"conf/assets/2019" = { most_pages = 4 }
+"conf/assets/2020" = { from = 52, most_pages = 4 }
+"conf/assets/2021" = { from = 44, most_pages = 5 }
+"conf/assets/2022" = [{ from = 44, to = 86 }, { from = 103 }]  # experience reports between them
+"conf/assets/2023" = [{ from = 55, to = 95 }, { from = 104 }]  # experience reports between them
+"conf/assets/2024" = { from = 75 }
+"conf/assets/2025" = { most_pages = 6 }
+"conf/chi/1989" = { most_pages = 2 }
+"conf/chi/1990" = { most_pages = 2 }
+"conf/chi/1991" = { most_pages = 2 }
+"conf/chi/1992" = { most_pages = 2 }
+"conf/chi/1993" = { most_pages = 2 }
+"conf/cscw/1996" = { most_pages = 3 }
+"conf/cscw/2000" = { most_pages = 1 }
+"conf/cscw/2011" = { from = 573 }
+"conf/hri/2006" = { most_pages = 2 }
+"conf/hri/2009" = { most_pages = 2 }
+"conf/hri/2010" = { most_pages = 2 }
+"conf/hri/2011" = { most_pages = 2 }
+"conf/hri/2012" = { most_pages = 2 }
+"conf/hri/2013" = { most_pages = 2 }
+"conf/hri/2014" = { most_pages = 2 }
+"conf/hri/2016" = { most_pages = 2 }
+"conf/hri/2019" = { most_pages = 3 }
+"conf/hri/2022" = { from = 659 }                               # reviewed short contributions come before
+"conf/hri/2025" = { from = 1149, most_pages = 6 }              # reviewed short contributions come before
+"conf/huc/1999" = { from = 301 }
+"conf/huc/2011" = { from = 467 }
+"conf/huc/2012" = { from = 536 }
+"conf/huc/2018" = { from = 212 }
+"conf/iui/1999" = { most_pages = 2 }
+"conf/iui/2002" = { most_pages = 1 }
+"conf/iui/2003" = { most_pages = 1 }
+"conf/iui/2004" = { most_pages = 2 }
+"conf/iui/2005" = { most_pages = 1 }
+"conf/iui/2008" = { most_pages = 2 }
+"conf/iui/2009" = { most_pages = 2 }
+"conf/iui/2010" = { most_pages = 2 }
+"conf/iui/2011" = { most_pages = 2 }
+"conf/iui/2012" = { most_pages = 2 }
+"conf/iui/2018" = { most_pages = 2 }
+"conf/mhci/2005" = { most_pages = 2 }
+"conf/mhci/2006" = { most_pages = 2 }
+"conf/mhci/2008" = { from = 479 }
+"conf/mhci/2010" = { from = 369 }
+"conf/mhci/2011" = { from = 533 }
+"conf/mhci/2013" = { from = 416 }
+"conf/mhci/2014" = { from = 399 }
+"conf/mhci/2017" = { from = 46 }
+"conf/mhci/2019" = { from = 37, to = 71 }
+"conf/tei/2010" = { from = 299 }
+"conf/tei/2011" = { from = 337 }
+"conf/tei/2012" = { from = 313 }
+"conf/tei/2013" = { from = 341 }
+"conf/tei/2014" = { from = 321 }
+"conf/tei/2015" = { from = 399 }
+"conf/tei/2016" = { from = 373 }
+"conf/tei/2017" = { from = 389 }
+"conf/tei/2018" = { from = 703 }
+"conf/tei/2019" = { from = 691 }
+"conf/tei/2020" = { from = 877 }
+"conf/tei/2021" = { from = 41, to = 88 }
+"conf/tei/2022" = { from = 40 }
+"conf/tei/2023" = { from = 37 }
+"conf/tei/2024" = { from = 54 }
+"conf/tei/2025" = { from = 55 }
+"conf/tei/2026" = { from = 58 }

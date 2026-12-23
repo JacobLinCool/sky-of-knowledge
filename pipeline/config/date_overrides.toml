@@ -1,0 +1,770 @@
+# Dates, cities and names that DBLP's titles leave out or get wrong. Comments give the source of each date.
+# A volume can have start and end, city, edition_year, name (shown instead of the venue and the year) and
+# venues (more venues that its papers belong to).
+
+# --- Proceedings volumes ---------------------------------------------------------------------------------
+
+[[volume]]  # call for participation, reported in DARPA report ADA207580
+keys = ["conf/nips/1987"]
+start = 1987-11-08
+end = 1987-11-12
+
+[[volume]]  # registration notice on the Connectionists list, October 1988
+keys = ["conf/nips/1988"]
+start = 1988-11-28
+end = 1988-12-01
+
+[[volume]]  # call for papers on the Connectionists list, March 1993
+keys = ["conf/nips/1993"]
+start = 1993-11-29
+end = 1993-12-02
+
+# call for papers, www.cs.cmu.edu/Groups/AI/events/meetings/nips94; the last two days were workshops
+[[volume]]
+keys = ["conf/nips/1994"]
+start = 1994-11-28
+end = 1994-12-03
+
+[[volume]]  # call for papers on the Connectionists list, March 1997
+keys = ["conf/nips/1997"]
+start = 1997-12-01
+end = 1997-12-06
+
+[[volume]]  # call for papers on the Connectionists list, May 2000
+keys = ["conf/nips/2000"]
+start = 2000-11-27
+end = 2000-12-02
+
+[[volume]]  # same days as the main volume conf/nips/2021
+keys = ["conf/nips/2021db"]
+start = 2021-12-06
+end = 2021-12-14
+
+[[volume]]  # announcement on the Connectionists list, January 1991
+keys = ["conf/icml/1991"]
+start = 1991-06-27
+end = 1991-06-29
+
+[[volume]]  # library record of the proceedings
+keys = ["conf/chi/1985"]
+start = 1985-04-14
+end = 1985-04-18
+
+[[volume]]  # DBLP prints "June 4"; library record and trip report by the Nielsen Norman Group say May 4
+keys = ["conf/chi/1989"]
+start = 1989-04-30
+end = 1989-05-04
+
+[[volume]]  # same days as the main volume conf/chi/1998
+keys = ["conf/chi/1998a"]
+start = 1998-04-18
+end = 1998-04-23
+
+[[volume]]  # www.clips.uantwerpen.be/conll2002/proceedings.html
+keys = ["conf/conll/2002"]
+start = 2002-08-31
+end = 2002-09-01
+
+[[volume]]  # dcase.community/workshop2019
+keys = ["conf/dcase/2019"]
+start = 2019-10-25
+end = 2019-10-26
+city = "New York, NY, USA"
+
+# review in a Croatian journal of 1987 (hrcak.srce.hr/file/260660); another citation says 1-4 September
+[[volume]]
+keys = ["conf/interspeech/1987"]
+start = 1987-09-02
+end = 1987-09-04
+
+[[volume]]  # DBLP prints August; www.auai.org/uai2013 says July 11-15 with the workshops on July 15
+keys = ["conf/uai/2013"]
+start = 2013-07-11
+end = 2013-07-15
+
+[[volume]]
+keys = ["conf/uai/2013aw"]
+start = 2013-07-15
+end = 2013-07-15
+city = "Bellevue, WA, USA"
+
+[[volume]]  # same days as ACL 2002
+keys = ["conf/acl/2002stst"]
+start = 2002-07-06
+end = 2002-07-12
+
+[[volume]]  # same days as ACL 2003
+keys = ["conf/acl/2003ner"]
+start = 2003-07-07
+end = 2003-07-12
+
+[[volume]]  # DBLP prints "JUli 5-10"; the other ACL 2021 volumes say August 1-6
+keys = ["conf/acl/2021-s"]
+start = 2021-08-01
+end = 2021-08-06
+
+[[volume]]  # the event year in DBLP is the year of publication; the title has the real date
+keys = ["conf/acl-bucc/2009"]
+start = 2009-08-06
+end = 2009-08-06
+
+[[volume]]
+keys = ["conf/aistats/2010w"]
+start = 2010-05-16
+end = 2010-05-16
+
+[[volume]]
+keys = ["conf/icml/2010ltr"]
+start = 2010-06-25
+end = 2010-06-25
+
+[[volume]]
+keys = ["conf/icml/2011otee", "conf/icml/2011utl"]
+start = 2011-07-02
+end = 2011-07-02
+
+[[volume]]
+keys = ["conf/nips/2008coa"]
+start = 2008-12-12
+end = 2008-12-12
+
+[[volume]]
+keys = ["conf/nips/2009mscts"]
+start = 2009-12-10
+end = 2009-12-10
+
+[[volume]]
+keys = ["conf/nips/2022demo"]
+start = 2022-11-28
+end = 2022-12-09
+
+[[volume]]  # SLT 2022 took place in the following January
+keys = ["conf/slt/2022"]
+start = 2023-01-09
+end = 2023-01-12
+edition_year = 2022
+
+# The title names two meetings: San Diego on December 2-7 and Mexico City from November 30 to December 5.
+# neurips.cc/Conferences/2025 calls San Diego the main site, and its fact sheet counts 24,500 people there and
+# 463 in Mexico City. The days are those of San Diego. Both cities are shown.
+[[volume]]
+keys = ["conf/nips/2025"]
+start = 2025-12-02
+end = 2025-12-07
+city = "San Diego, CA, USA / Mexico City, Mexico"
+
+[[volume]]  # DBLP prints November 16-20; the other EMNLP 2021 volumes and aclweb.org/portal say November 7-11
+keys = ["conf/emnlp/2021f"]
+start = 2021-11-07
+end = 2021-11-11
+
+# DBLP prints "28 June, July 2, 2021"; its companion conf/ACMdis/2021c has "28 June 2021 - 2 July 2021"
+[[volume]]
+keys = ["conf/ACMdis/2021"]
+start = 2021-06-28
+end = 2021-07-02
+
+# BMVC 1990 to 1995: front matter of the proceedings, bmva-archive.org.uk/bmvc
+[[volume]]
+keys = ["conf/bmvc/1990"]
+start = 1990-09-24
+end = 1990-09-27
+
+[[volume]]
+keys = ["conf/bmvc/1991"]
+start = 1991-09-24
+end = 1991-09-26
+
+[[volume]]
+keys = ["conf/bmvc/1992"]
+start = 1992-09-22
+end = 1992-09-24
+
+[[volume]]  # University of Surrey
+keys = ["conf/bmvc/1993"]
+start = 1993-09-21
+end = 1993-09-23
+city = "Guildford, UK"
+
+[[volume]]
+keys = ["conf/bmvc/1994"]
+start = 1994-09-13
+end = 1994-09-16
+
+[[volume]]
+keys = ["conf/bmvc/1995"]
+start = 1995-09-11
+end = 1995-09-14
+
+[[volume]]  # call for participation, conferences.visionbib.com/1996
+keys = ["conf/bmvc/1996"]
+start = 1996-09-09
+end = 1996-09-12
+city = "Edinburgh, UK"
+
+[[volume]]  # calendar at conferences.visionbib.com/1997
+keys = ["conf/bmvc/1997"]
+start = 1997-09-08
+end = 1997-09-11
+city = "Colchester, UK"
+
+[[volume]]  # calendar at conferences.visionbib.com/1998
+keys = ["conf/bmvc/1998"]
+start = 1998-09-14
+end = 1998-09-17
+
+[[volume]]  # BMVA newsletter, June 2003
+keys = ["conf/bmvc/2003"]
+start = 2003-09-09
+end = 2003-09-11
+
+[[volume]]  # bmva-archive.org.uk/bmvc/2005
+keys = ["conf/bmvc/2005"]
+start = 2005-09-05
+end = 2005-09-08
+
+[[volume]]  # BMVA newsletter, June 2008
+keys = ["conf/bmvc/2008"]
+start = 2008-09-01
+end = 2008-09-04
+
+# DBLP prints 21-23 September for the workshops, but they took place on June 20, 21 and 25. IEEE's record of
+# the event ends on June 25, not 26.
+[[volume]]
+keys = ["conf/cvpr/2005", "conf/cvpr/2005w"]
+start = 2005-06-20
+end = 2005-06-25
+
+# IEEE gives some conferences since 2020 days that are off by one or two, and DBLP copies them. From here to
+# WACV 2025, the days are those of the official sites (thecvf.com).
+[[volume]]
+keys = ["conf/cvpr/2020"]
+start = 2020-06-14
+end = 2020-06-19
+
+[[volume]]
+keys = ["conf/cvpr/2022"]
+start = 2022-06-19
+end = 2022-06-24
+
+[[volume]]
+keys = ["conf/cvpr/2023"]
+start = 2023-06-18
+end = 2023-06-22
+
+[[volume]]
+keys = ["conf/cvpr/2023w"]
+start = 2023-06-18
+end = 2023-06-19
+
+[[volume]]
+keys = ["conf/cvpr/2024"]
+start = 2024-06-17
+end = 2024-06-21
+
+[[volume]]  # same days as the workshop volume conf/cvpr/2024w
+keys = ["conf/cvpr/2024medsam"]
+start = 2024-06-17
+end = 2024-06-18
+
+[[volume]]
+keys = ["conf/iccv/2021"]
+start = 2021-10-11
+end = 2021-10-17
+
+[[volume]]
+keys = ["conf/iccv/2023"]
+start = 2023-10-02
+end = 2023-10-06
+
+[[volume]]
+keys = ["conf/iccv/2025"]
+start = 2025-10-19
+end = 2025-10-23
+
+[[volume]]
+keys = ["conf/wacv/2021"]
+start = 2021-01-05
+end = 2021-01-09
+
+[[volume]]
+keys = ["conf/wacv/2022"]
+start = 2022-01-04
+end = 2022-01-08
+
+[[volume]]
+keys = ["conf/wacv/2023"]
+start = 2023-01-03
+end = 2023-01-07
+
+[[volume]]
+keys = ["conf/wacv/2024"]
+start = 2024-01-04
+end = 2024-01-08
+
+[[volume]]
+keys = ["conf/wacv/2024w"]
+start = 2024-01-07
+end = 2024-01-08
+
+[[volume]]
+keys = ["conf/wacv/2025"]
+start = 2025-02-28
+end = 2025-03-04
+
+[[volume]]  # DBLP prints October 14-17; IEEE's record and conferences.visionbib.com/2003 say 13-16
+keys = ["conf/iccv/2003"]
+start = 2003-10-13
+end = 2003-10-16
+
+# DBLP prints December 7-13. iccv2015.thecvf.com has the main conference on December 13-16 and the workshops
+# on December 11-12 and 17-18.
+[[volume]]
+keys = ["conf/iccv/2015"]
+start = 2015-12-13
+end = 2015-12-16
+
+[[volume]]
+keys = ["conf/iccvw/2015"]
+start = 2015-12-11
+end = 2015-12-18
+
+[[volume]]  # DBLP prints January 15-17; cvl.cse.sc.edu/wacv2013 says 17-18, after other workshops
+keys = ["conf/wacv/2013"]
+start = 2013-01-17
+end = 2013-01-18
+
+[[volume]]  # DBLP prints September 12-16; 3dvconf.github.io/2022 says 12-15
+keys = ["conf/3dim/2022"]
+start = 2022-09-12
+end = 2022-09-15
+
+# Workshop volumes with the days of the whole event in DBLP. The workshops took place on the first two days.
+[[volume]]
+keys = ["conf/iccvw/2023"]
+start = 2023-10-02
+end = 2023-10-03
+
+[[volume]]
+keys = ["conf/cvpr/2025w", "conf/cvpr/2025medsegfm"]
+start = 2025-06-11
+end = 2025-06-12
+
+[[volume]]  # DBLP prints February 20-21; IEEE's record and conferences.visionbib.com/2007 say 21-22
+keys = ["conf/wacv/2007"]
+start = 2007-02-21
+end = 2007-02-22
+
+[[volume]]  # DBLP prints September 8-13 for this part; the others and eccv.ecva.net say 8-12
+keys = ["conf/eccv/2026-31"]
+start = 2026-09-08
+end = 2026-09-12
+
+[[volume]]  # the event year in DBLP is 2022; the title and the other parts say 2024
+keys = ["conf/accv/2024-4"]
+start = 2024-12-08
+end = 2024-12-12
+
+[[volume]]  # the title has September 6-7 and 12
+keys = ["conf/eccv/2014w1", "conf/eccv/2014w2", "conf/eccv/2014w3", "conf/eccv/2014w4"]
+start = 2014-09-06
+end = 2014-09-12
+city = "Zurich, Switzerland"
+
+[[volume]]  # the title has October 8-10 and 15-16
+keys = ["conf/eccv/2016w1", "conf/eccv/2016w2", "conf/eccv/2016w3"]
+start = 2016-10-08
+end = 2016-10-16
+city = "Amsterdam, The Netherlands"
+
+# Papers of two workshops, at ICCV 2005 in Beijing and at ECCV 2006 in Graz. DBLP does not say which paper
+# belongs to which, and lists the volume under ECCV 2006.
+[[volume]]
+keys = ["conf/eccv/2006wdv"]
+start = 2006-05-13
+end = 2006-05-13
+city = "Graz, Austria"
+
+# --- Cities that are missing or cut off in these titles ---------------------------------------------------
+
+[[volume]]
+keys = ["conf/coling/1984"]
+city = "Stanford, California, USA"
+
+[[volume]]
+keys = ["conf/colt/2013"]
+city = "Princeton, NJ, USA"
+
+[[volume]]
+keys = ["conf/emnlp/2010", "conf/acl/1995"]
+city = "Cambridge, Massachusetts, USA"
+
+[[volume]]
+keys = ["conf/huc/2001"]
+city = "Atlanta, Georgia, USA"
+
+[[volume]]
+keys = ["conf/uist/1988"]
+city = "Banff, Alberta, Canada"
+
+[[volume]]
+keys = ["conf/ACMdis/2024", "conf/ACMdis/2024c"]
+city = "Copenhagen, Denmark"
+
+[[volume]]
+keys = ["conf/acl/2005"]
+city = "Ann Arbor, MI, USA"
+
+[[volume]]
+keys = ["conf/coling/1990", "conf/uai/2008bma"]
+city = "Helsinki, Finland"
+
+[[volume]]
+keys = ["conf/chi/2015a"]
+city = "Seoul, Republic of Korea"
+
+[[volume]]  # University of Warwick
+keys = ["conf/bmvc/2007"]
+city = "Coventry, UK"
+
+[[volume]]  # University of Surrey
+keys = ["conf/bmvc/2012"]
+city = "Guildford, UK"
+
+[[volume]]
+keys = ["conf/cvpr/1991"]
+city = "Lahaina, Maui, HI, USA"
+
+[[volume]]
+keys = ["conf/cvpr/2001"]
+city = "Kauai, HI, USA"
+
+[[volume]]
+keys = ["conf/cvpr/2004"]
+city = "Washington, DC, USA"
+
+[[volume]]
+keys = ["conf/iccv/1988"]
+city = "Tampa, Florida, USA"
+
+[[volume]]
+keys = ["conf/iccv/1990"]
+city = "Osaka, Japan"
+
+[[volume]]
+keys = ["conf/eccv/2002w"]
+city = "Copenhagen, Denmark"
+
+[[volume]]
+keys = ["conf/eccv/2012w1", "conf/eccv/2012w2", "conf/eccv/2012w3"]
+city = "Florence, Italy"
+
+[[volume]]
+keys = [
+    "conf/eccv/2018w1", "conf/eccv/2018w2", "conf/eccv/2018w3", "conf/eccv/2018w4", "conf/eccv/2018w5",
+    "conf/eccv/2018w6",
+]
+city = "Munich, Germany"
+
+[[volume]]
+keys = [
+    "conf/eccv/2020-w1", "conf/eccv/2020-w2", "conf/eccv/2020-w3", "conf/eccv/2020-w4", "conf/eccv/2020-w5",
+    "conf/eccv/2020-w6",
+]
+city = "Glasgow, UK"
+
+[[volume]]
+keys = [
+    "conf/eccv/2022-w1", "conf/eccv/2022-w2", "conf/eccv/2022-w3", "conf/eccv/2022-w4", "conf/eccv/2022-w5",
+    "conf/eccv/2022-w6", "conf/eccv/2022-w7", "conf/eccv/2022-w8",
+]
+city = "Tel Aviv, Israel"
+
+[[volume]]
+keys = [
+    "conf/eccv/2024-w1", "conf/eccv/2024-w2", "conf/eccv/2024-w3", "conf/eccv/2024-w4", "conf/eccv/2024-w5",
+    "conf/eccv/2024-w6", "conf/eccv/2024-w7", "conf/eccv/2024-w8", "conf/eccv/2024-w9", "conf/eccv/2024-w10",
+    "conf/eccv/2024-w11", "conf/eccv/2024-w12", "conf/eccv/2024-w13", "conf/eccv/2024-w14",
+    "conf/eccv/2024-w15", "conf/eccv/2024-w16", "conf/eccv/2024-w17", "conf/eccv/2024-w18",
+    "conf/eccv/2024-w19", "conf/eccv/2024-w20", "conf/eccv/2024-w21", "conf/eccv/2024-w22",
+    "conf/eccv/2024-w23", "conf/eccv/2024-w24",
+]
+city = "Milan, Italy"
+start = 2024-09-29
+end = 2024-09-30
+
+# These side volumes name another place than the main volume of the same online conference.
+[[volume]]
+keys = ["conf/nips/2020demo", "conf/semeval/2021", "conf/ijcnlp/2022-d"]
+city = "Online"
+
+[[volume]]
+keys = ["conf/coling/2020i"]
+city = "Barcelona, Spain"
+
+# --- Names ------------------------------------------------------------------------------------------------
+# DBLP keeps the DARPA speech and language meetings and the first HLT conference with NAACL, which began in
+# 2000.
+
+[[volume]]
+keys = ["conf/hlt/1986"]
+name = "HLT 1986"
+
+[[volume]]
+keys = ["conf/naacl/1989-1"]
+name = "HLT 1989 (February)"
+city = "Philadelphia, PA, USA"
+
+[[volume]]
+keys = ["conf/naacl/1989-2"]
+name = "HLT 1989 (October)"
+city = "Cape Cod, MA, USA"
+
+[[volume]]
+keys = ["conf/naacl/1990"]
+name = "HLT 1990"
+
+[[volume]]
+keys = ["conf/naacl/1991"]
+name = "HLT 1991"
+
+[[volume]]
+keys = ["conf/naacl/1992"]
+name = "HLT 1992"
+
+[[volume]]
+keys = ["conf/naacl/1993"]
+name = "HLT 1993"
+
+[[volume]]
+keys = ["conf/naacl/1994"]
+name = "HLT 1994"
+
+[[volume]]
+keys = ["conf/naacl/2001hlt"]
+name = "HLT 2001"
+
+[[volume]]  # the wearable computers conference, held together with UbiComp
+keys = ["conf/huc/2018"]
+name = "ISWC 2018"
+
+# 3DV began as 3DIM. In 2011 it joined with another conference, 3DPVT, and was called 3DIMPVT for two years.
+[[volume]]
+keys = ["conf/3dim/1997"]
+name = "3DIM 1997"
+
+[[volume]]
+keys = ["conf/3dim/1999"]
+name = "3DIM 1999"
+
+[[volume]]
+keys = ["conf/3dim/2001"]
+name = "3DIM 2001"
+
+[[volume]]
+keys = ["conf/3dim/2003"]
+name = "3DIM 2003"
+
+[[volume]]
+keys = ["conf/3dim/2005"]
+name = "3DIM 2005"
+
+[[volume]]
+keys = ["conf/3dim/2007"]
+name = "3DIM 2007"
+
+[[volume]]
+keys = ["conf/3dim/2011"]
+name = "3DIMPVT 2011"
+
+[[volume]]
+keys = ["conf/3dim/2012"]
+city = "Zurich, Switzerland"
+name = "3DIMPVT 2012"
+
+# Shared tasks of CoNLL have their own volumes, some with other days than the conference.
+[[volume]]
+keys = ["conf/conll/2009st"]
+name = "CoNLL 2009 Shared Task"
+
+[[volume]]
+keys = ["conf/conll/2010st"]
+name = "CoNLL 2010 Shared Task"
+
+[[volume]]
+keys = ["conf/conll/2011st"]
+name = "CoNLL 2011 Shared Task"
+
+[[volume]]
+keys = ["conf/conll/2012st"]
+name = "EMNLP-CoNLL 2012 Shared Task"
+
+[[volume]]
+keys = ["conf/conll/2013st"]
+name = "CoNLL 2013 Shared Task"
+
+[[volume]]
+keys = ["conf/conll/2014st"]
+name = "CoNLL 2014 Shared Task"
+
+[[volume]]
+keys = ["conf/conll/2015st"]
+name = "CoNLL 2015 Shared Task"
+
+[[volume]]
+keys = ["conf/conll/2016st"]
+name = "CoNLL 2016 Shared Task"
+
+[[volume]]
+keys = ["conf/conll/2017st1", "conf/conll/2017st2"]
+name = "CoNLL 2017 Shared Task"
+
+[[volume]]
+keys = ["conf/conll/2018st", "conf/conll/2018st1"]
+name = "CoNLL 2018 Shared Task"
+
+[[volume]]
+keys = ["conf/conll/2019st"]
+name = "CoNLL 2019 Shared Task"
+
+# DBLP lists the joint conference of 2023 under IJCNLP only. In the other years it lists both.
+[[volume]]
+keys = ["conf/ijcnlp/2023-1", "conf/ijcnlp/2023-2", "conf/ijcnlp/2023f"]
+venues = ["conf/aacl"]
+
+# --- Whole conferences, also used for papers in PACMHCI and IMWUT ----------------------------------------
+
+[[conference]]  # cscw.acm.org/2020
+key = "conf/cscw"
+year = 2020
+start = 2020-10-17
+end = 2020-10-21
+city = "Online"
+
+[[conference]]  # cscw.acm.org/2026
+key = "conf/cscw"
+year = 2026
+start = 2026-10-10
+end = 2026-10-14
+city = "Salt Lake City, UT, USA"
+
+[[conference]]  # ubicomp.org/ubicomp-iswc-2026
+key = "conf/huc"
+year = 2026
+start = 2026-10-11
+end = 2026-10-15
+city = "Shanghai, China"
+
+[[conference]]  # sigchi.org/events/chi-play-2026
+key = "conf/chiplay"
+year = 2026
+start = 2026-11-02
+end = 2026-11-05
+city = "York, UK"
+
+[[conference]]  # iss.acm.org/2026
+key = "conf/tabletop"
+year = 2026
+start = 2026-11-23
+end = 2026-11-26
+city = "Turin, Italy"
+
+# --- Journal issues that belong to a conference of another year, or do not name one -----------------------
+# GROUP meets every two or three years in January. Its issues belong to the next meeting; that the issues of
+# 2021 and 2022 belong to January 2023 is inferred, because DBLP lists no meeting between 2020 and 2023.
+# The GROUP issue of 2026 (volume 10, issue 1) belongs to January 2027, which is still to come, so its papers
+# are spread over 2026 and marked as estimated.
+
+# The papers of volume 4, issue CSCW3 came out in January 2021, but one of them was an award paper of CSCW
+# 2020, so the issue stays with the year that DBLP gives.
+
+# cscw.acm.org/2018/submit/archived.html: the "Online First" papers of the first issue, November 2017, are
+# papers of CSCW 2018 and were presented there.
+[[issue]]
+journal = "journals/pacmhci"
+volume = "1"
+issue = "CSCW"
+conference = "conf/cscw"
+year = 2018
+
+[[issue]]
+journal = "journals/pacmhci"
+volume = "3"
+issue = "GROUP"
+conference = "conf/group"
+year = 2020
+
+[[issue]]
+journal = "journals/pacmhci"
+volume = "5"
+issue = "GROUP"
+conference = "conf/group"
+year = 2023
+
+[[issue]]
+journal = "journals/pacmhci"
+volume = "6"
+issue = "GROUP"
+conference = "conf/group"
+year = 2023
+
+[[issue]]
+journal = "journals/pacmhci"
+volume = "8"
+issue = "GROUP"
+conference = "conf/group"
+year = 2025
+
+[[issue]]  # iss.acm.org/2025: no meeting in 2025, papers presented at ISS 2026
+journal = "journals/pacmhci"
+volume = "9"
+issue = "8"
+conference = "conf/tabletop"
+year = 2026
+
+[[issue]]
+journal = "journals/pacmhci"
+volume = "10"
+issue = "8"
+conference = "conf/tabletop"
+year = 2026
+
+# --- Spelling of cities -----------------------------------------------------------------------------------
+# City read from a title = city shown on the page.
+
+[city_names]
+"Alexanderplatz, Berlin, Germany" = "Berlin, Germany"
+"Belfield, Dublin, Ireland" = "Dublin, Ireland"
+"Bordeaux/Talence, France" = "Bordeaux, France"
+"Cambridge. UK" = "Cambridge, UK"
+"Catalina Island, United States" = "Catalina Island, CA, USA"
+"College Station, United States" = "College Station, TX, USA"
+"Ft. Collins, CO, USA" = "Fort Collins, CO, USA"
+"Hong Kong, China" = "Hong Kong"
+"Kowloon Tong, China" = "Hong Kong"
+"Macao, China" = "Macao"
+"Marina del Ray, CA, USA" = "Marina del Rey, CA, USA"
+"Merano/Meran, Italy" = "Merano, Italy"
+"Monteray, CA, USA" = "Monterey, CA, USA"
+"Montréal, Quebec" = "Montréal, Québec, Canada"
+"New York City, United States" = "New York City, NY, USA"
+"Newark, Deleware, USA" = "Newark, Delaware, USA"
+"Nusa Dua, Bali" = "Nusa Dua, Bali, Indonesia"
+"Philadephia, Pennsylvania, USA" = "Philadelphia, Pennsylvania, USA"
+"Pittsburgh, PA USA" = "Pittsburgh, PA, USA"
+"Plainsboro, New Jerey, USA" = "Plainsboro, New Jersey, USA"
+"Playa Blanca, Lanzarote, Canary Islands" = "Lanzarote, Canary Islands, Spain"
+"Rabat, Marocco" = "Rabat, Morocco"
+"San Diego California, USA" = "San Diego, California, USA"
+"San Francsico, CA, USA" = "San Francisco, CA, USA"
+"Santa Fe, New Mexico" = "Santa Fe, New Mexico, USA"
+"Singapore, Singapore" = "Singapore"
+"Suntec, Singapore" = "Singapore"
+"Tapei, Taiwan" = "Taipei, Taiwan"
+"Torino, Italia" = "Turin, Italy"
+"Torino, Italy" = "Turin, Italy"
+"Vancouver" = "Vancouver, Canada"
+"Washington, D. C, USA" = "Washington, DC, USA"
+"Washington, D.C, USA" = "Washington, DC, USA"
+"Williamsburg, West Virginia, USA" = "Williamsburg, Virginia, USA"  # the city is not in West Virginia
+"Yokohama Japan" = "Yokohama, Japan"

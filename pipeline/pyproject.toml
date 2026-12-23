@@ -1,0 +1,29 @@
+[project]
+name = "skymap"
+version = "0.1.0"
+description = "Builds the data files for Sky of Knowledge from DBLP"
+requires-python = ">=3.13"
+license = "MIT"
+dependencies = ["httpx>=0.28", "networkit>=11.3", "numba>=0.62", "numpy>=2.1", "polars>=1.30"]
+
+[project.scripts]
+skymap = "skymap.cli:main"
+
+[build-system]
+requires = ["hatchling>=1.26"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/skymap"]
+
+[dependency-groups]
+dev = ["pytest>=8.3", "ruff>=0.11"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 110
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "NPY"]
