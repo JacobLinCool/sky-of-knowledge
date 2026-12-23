@@ -1,0 +1,364 @@
+# Names for regions of the sky. This file is written by `skymap export`.
+# Fill in `name` to replace the suggested name; everything else is rewritten on each run.
+# After a data update an edited name follows the group whose phrases match best. Names that no longer
+# match any group are kept at the end as [[unmatched]].
+
+[[region]]
+name = ""
+suggested = "Object Detection · China"
+stars = 20482
+field = "Computer Vision"
+venues = ["CVPR", "ICCV", "ECCV"]
+country = "China"
+phrases = ["object detection", "semantic segmentation", "video generation", "autonomous driving", "person re-identification", "point cloud", "gaussian splatting", "instance segmentation", "image generation", "video object segmentation", "object segmentation", "architecture search"]
+
+[[region]]
+name = ""
+suggested = "Large Language Models · China"
+stars = 19486
+field = "NLP"
+venues = ["ACL", "EMNLP", "NeurIPS"]
+country = "China"
+phrases = ["large language models", "machine translation", "neural machine translation", "relation extraction", "knowledge graph", "question answering", "pre-trained language models", "entity recognition", "dialogue generation", "named entity recognition", "retrieval-augmented generation", "text generation"]
+
+[[region]]
+name = ""
+suggested = "Social Media · United States"
+stars = 16683
+field = "HCI"
+venues = ["CHI", "CSCW", "PACMHCI"]
+country = "United States"
+phrases = ["social media", "mental health", "older adults", "online communities", "generative ai", "virtual reality", "user interface", "user interfaces", "augmented reality"]
+
+[[region]]
+name = ""
+suggested = "Virtual Reality"
+stars = 14158
+field = "HCI"
+venues = ["CHI", "DIS", "MobileHCI"]
+country = ""
+phrases = ["virtual reality", "augmented reality", "mobile devices", "user experience", "user interfaces", "interaction design", "design space", "mixed reality", "mobile phones", "older adults", "user interface", "social media"]
+
+[[region]]
+name = ""
+suggested = "Machine Translation · United States"
+stars = 13290
+field = "NLP"
+venues = ["EMNLP", "ACL", "NAACL"]
+country = "United States"
+phrases = ["machine translation", "natural language", "question answering", "semantic parsing", "language modeling", "speech recognition", "neural machine translation", "statistical machine translation", "text generation", "large language models", "named entity recognition", "automatic speech recognition"]
+
+[[region]]
+name = ""
+suggested = "Gaussian Processes"
+stars = 12612
+field = "Machine Learning"
+venues = ["NeurIPS", "ICML", "ICLR"]
+country = ""
+phrases = ["gaussian processes", "neural networks", "variational inference", "bayesian optimization", "gaussian process", "monte carlo", "optimal transport", "stochastic gradient", "gradient descent", "graph neural networks", "time series", "deep neural networks"]
+
+[[region]]
+name = ""
+suggested = "Object Detection · United States"
+stars = 12373
+field = "Computer Vision"
+venues = ["CVPR", "NeurIPS", "ICCV"]
+country = "United States"
+phrases = ["object detection", "view synthesis", "radiance fields", "single image", "pose estimation", "human pose", "action recognition", "semantic segmentation", "domain adaptation", "neural networks"]
+
+[[region]]
+name = ""
+suggested = "Test-time Adaptation · South Korea"
+stars = 11973
+field = "Computer Vision"
+venues = ["CVPR", "EMNLP", "CHI"]
+country = "South Korea"
+phrases = ["test-time adaptation", "semantic segmentation", "gaussian splatting", "knowledge distillation", "question answering", "large language models", "speaker verification", "deep neural", "pose estimation", "speech enhancement", "object detection", "domain adaptation"]
+
+[[region]]
+name = ""
+suggested = "Machine Translation"
+stars = 10620
+field = "NLP"
+venues = ["LREC", "ACL", "EMNLP"]
+country = ""
+phrases = ["machine translation", "language resources", "natural language", "semantic role labeling", "dependency parsing", "word sense disambiguation", "named entity recognition", "role labeling", "sense disambiguation", "word embeddings", "coreference resolution", "entity recognition"]
+
+[[region]]
+name = ""
+suggested = "Speech Recognition · Japan"
+stars = 9173
+field = "Speech & Audio"
+venues = ["Interspeech", "ICASSP", "ACL"]
+country = "Japan"
+phrases = ["speech recognition", "speech synthesis", "voice conversion", "hmm-based speech synthesis", "source separation", "fundamental frequency", "speaker adaptation", "spoken dialogue", "machine translation", "continuous speech recognition", "spontaneous speech", "robust speech recognition"]
+
+[[region]]
+name = ""
+suggested = "Differentially Private · United States"
+stars = 8819
+field = "Machine Learning"
+venues = ["NeurIPS", "ICML", "COLT"]
+country = "United States"
+phrases = ["differentially private", "gradient descent", "sample complexity", "contextual bandits", "differential privacy", "convex optimization", "lower bounds", "function approximation", "mean estimation", "extended abstract", "linear regression", "multi-armed bandits"]
+
+[[region]]
+name = ""
+suggested = "Pose Estimation"
+stars = 7477
+field = "Computer Vision"
+venues = ["CVPR", "ICCV", "ECCV"]
+country = ""
+phrases = ["pose estimation", "semantic segmentation", "relative pose", "optical flow", "object pose estimation", "human pose estimation", "radiance fields", "monocular depth estimation", "gaussian splatting", "depth estimation", "object detection", "point clouds"]
+
+[[region]]
+name = ""
+suggested = "Speech Recognition · United States"
+stars = 7044
+field = "Speech & Audio"
+venues = ["ICASSP", "Interspeech", "Eurospeech"]
+country = "United States"
+phrases = ["speech recognition", "speaker recognition", "speaker verification", "spoken language", "continuous speech recognition", "automatic speech recognition", "robust speech recognition", "large vocabulary", "conversational speech", "hidden markov models", "language recognition", "speaker diarization"]
+
+[[region]]
+name = ""
+suggested = "Channel Estimation"
+stars = 7002
+field = "Speech & Audio"
+venues = ["ICASSP", "NeurIPS", "ICML"]
+country = ""
+phrases = ["channel estimation", "massive mimo", "doa estimation", "mimo radar", "sensor networks", "parameter estimation", "adaptive beamforming", "wireless sensor networks", "maximum likelihood", "blind equalization", "fading channels", "least squares"]
+
+[[region]]
+name = ""
+suggested = "Speech Recognition · China"
+stars = 6905
+field = "Speech & Audio"
+venues = ["Interspeech", "ICASSP", "ISCSLP"]
+country = "China"
+phrases = ["speech recognition", "speaker verification", "speech enhancement", "speech separation", "speech synthesis", "voice conversion", "speaker extraction", "target speaker extraction", "end-to-end speech recognition", "chinese speech", "neural network", "robust speech recognition"]
+
+[[region]]
+name = ""
+suggested = "Indian Languages · India"
+stars = 6583
+field = "NLP"
+venues = ["Interspeech", "ICASSP", "EMNLP"]
+country = "India"
+phrases = ["indian languages", "indic languages", "low resource", "domain adaptation", "question answering", "social media", "speaker verification", "emotion recognition", "automatic speech recognition", "machine translation", "speech synthesis", "speech enhancement"]
+
+[[region]]
+name = ""
+suggested = "Large Language Models · United States"
+stars = 5712
+field = "NLP"
+venues = ["EMNLP", "ACL", "NeurIPS"]
+country = "United States"
+phrases = ["large language models", "graph neural networks", "event extraction", "text classification", "knowledge graph", "question answering", "retrieval-augmented generation", "llm agents", "neural networks", "named entity recognition", "entity recognition", "information extraction"]
+
+[[region]]
+name = ""
+suggested = "Speech Recognition · France"
+stars = 5411
+field = "Speech & Audio"
+venues = ["Interspeech", "ICASSP", "LREC"]
+country = "France"
+phrases = ["speech recognition", "spoken language understanding", "speaker diarization", "continuous speech", "broadcast news", "speaker verification", "text-to-speech synthesis", "speaker recognition", "automatic speech recognition", "speech synthesis", "machine translation", "hidden markov models"]
+
+[[region]]
+name = ""
+suggested = "Image Super-resolution · China"
+stars = 5343
+field = "Computer Vision"
+venues = ["CVPR", "ICASSP", "ICCV"]
+country = "China"
+phrases = ["image super-resolution", "image restoration", "image denoising", "video super-resolution", "image enhancement", "single image", "object detection", "real-world image", "image dehazing", "image deblurring", "attention network", "low-light image enhancement"]
+
+[[region]]
+name = ""
+suggested = "Mandarin Speech · Taiwan"
+stars = 5188
+field = "Speech & Audio"
+venues = ["ICASSP", "Interspeech", "CVPR"]
+country = "Taiwan"
+phrases = ["mandarin speech", "spoken document retrieval", "speech recognition", "self-supervised speech", "robust speech recognition", "speech emotion recognition", "document retrieval", "emotion recognition", "voice conversion", "speech enhancement", "spoken language", "large vocabulary"]
+
+[[region]]
+name = ""
+suggested = "Photometric Stereo · Japan"
+stars = 5080
+field = "HCI"
+venues = ["CHI", "CVPR", "UbiComp"]
+country = "Japan"
+phrases = ["photometric stereo", "activity recognition", "mixed reality", "augmented reality", "virtual reality", "pose estimation"]
+
+[[region]]
+name = ""
+suggested = "Virtual Reality · China"
+stars = 4952
+field = "HCI"
+venues = ["CHI", "UIST", "CSCW"]
+country = "China"
+phrases = ["virtual reality", "older adults", "generative ai", "target selection", "visually impaired", "low vision", "mixed reality", "augmented reality", "social media", "large language models"]
+
+[[region]]
+name = ""
+suggested = "Augmented Reality"
+stars = 4477
+field = "HCI"
+venues = ["CHI", "UIST", "DIS"]
+country = ""
+phrases = ["virtual reality", "augmented reality", "text entry", "mixed reality", "user interfaces", "design space", "older adults", "mobile devices", "user interface"]
+
+[[region]]
+name = ""
+suggested = "Speech Recognition"
+stars = 3840
+field = "Speech & Audio"
+venues = ["Interspeech", "ICASSP", "Eurospeech"]
+country = ""
+phrases = ["speech recognition", "speech synthesis", "speaker verification", "automatic speech recognition", "speech intelligibility", "robust speech recognition", "continuous speech recognition", "speaker recognition", "text-to-speech synthesis", "synthetic speech", "linear prediction", "spoken dialogue"]
+
+[[region]]
+name = ""
+suggested = "Crowd Counting · China"
+stars = 3646
+field = "NLP"
+venues = ["EMNLP", "ACL", "CVPR"]
+country = "China"
+phrases = ["large language models", "crowd counting", "point clouds", "bayesian optimization", "question answering", "adversarial attacks", "preference optimization", "point cloud", "relation extraction", "multimodal large language", "video generation", "action recognition"]
+
+[[region]]
+name = ""
+suggested = "Convex Optimization · Israel"
+stars = 3611
+field = "Machine Learning"
+venues = ["NeurIPS", "CVPR", "ICML"]
+country = "Israel"
+phrases = ["convex optimization", "neural networks", "gradient descent", "speaker recognition", "deep neural", "neural network"]
+
+[[region]]
+name = ""
+suggested = "Semantic Segmentation · France"
+stars = 3556
+field = "Computer Vision"
+venues = ["ICASSP", "CVPR", "ECCV"]
+country = "France"
+phrases = ["semantic segmentation", "point clouds", "image retrieval", "image classification", "optical flow", "autonomous driving", "object detection", "image segmentation", "domain adaptation", "pose estimation", "point cloud", "neural network"]
+
+[[region]]
+name = ""
+suggested = "Spiking Neural Networks · China"
+stars = 3395
+field = "NLP"
+venues = ["CVPR", "ACL", "EMNLP"]
+country = "China"
+phrases = ["spiking neural networks", "large language models", "dataset distillation", "medical image", "scene graph generation", "instruction tuning", "neural networks", "llm reasoning", "entity recognition", "large vision-language models", "image segmentation", "visual question answering"]
+
+[[region]]
+name = ""
+suggested = "Causal Discovery · China"
+stars = 3339
+field = "Machine Learning"
+venues = ["NeurIPS", "CVPR", "ICML"]
+country = "China"
+phrases = ["causal discovery", "snapshot compressive imaging", "large language models", "compressive imaging", "face anti-spoofing", "latent variables", "label noise", "out-of-distribution detection", "adversarial training", "multimodal large language", "person re-identification", "knowledge distillation"]
+
+[[region]]
+name = ""
+suggested = "Source Separation"
+stars = 3244
+field = "Speech & Audio"
+venues = ["ISMIR", "ICASSP", "Interspeech"]
+country = ""
+phrases = ["source separation", "polyphonic music", "sound event", "music transcription", "music information retrieval", "music similarity", "music recordings", "singing voice", "speech enhancement", "music structure", "voice separation", "optical music recognition"]
+
+[[region]]
+name = ""
+suggested = "Face Recognition · United States"
+stars = 3187
+field = "Computer Vision"
+venues = ["CVPR", "ICCV", "WACV"]
+country = "United States"
+phrases = ["face recognition", "action recognition", "object detection", "pose estimation", "person re-identification", "convolutional neural networks", "domain adaptation", "semantic segmentation", "neural network", "neural networks"]
+
+[[region]]
+name = ""
+suggested = "Object Detection"
+stars = 3078
+field = "Computer Vision"
+venues = ["CVPR", "ICASSP", "ICCV"]
+country = ""
+phrases = ["object detection", "human motion", "action recognition", "point cloud", "speech enhancement", "instance segmentation", "optical flow", "pose estimation", "anomaly detection", "speaker verification", "semantic segmentation", "single image"]
+
+[[region]]
+name = ""
+suggested = "Shape Matching"
+stars = 3062
+field = "Computer Vision"
+venues = ["CVPR", "ICASSP", "ECCV"]
+country = ""
+phrases = ["shape matching", "person re-identification", "domain adaptation", "point cloud", "semantic segmentation", "optical flow", "anomaly detection", "image retrieval", "action recognition", "image classification", "face recognition", "neural networks"]
+
+[[region]]
+name = ""
+suggested = "Safe Reinforcement Learning · United States"
+stars = 2892
+field = "Machine Learning"
+venues = ["NeurIPS", "ICLR", "ICML"]
+country = "United States"
+phrases = ["safe reinforcement learning", "weak supervision", "certified robustness", "adversarial examples", "large language models", "adversarial robustness", "backdoor attacks", "llm agents", "adversarial training", "neural networks", "time series", "deep neural networks"]
+
+[[region]]
+name = ""
+suggested = "Quality Assessment · China"
+stars = 2875
+field = "Computer Vision"
+venues = ["ICASSP", "CVPR", "ECCV"]
+country = "China"
+phrases = ["quality assessment", "image quality assessment", "video quality assessment", "image compression", "video compression", "video coding", "point cloud", "quality enhancement", "learned image compression", "image super-resolution", "collaborative perception", "compressed video"]
+
+[[region]]
+name = ""
+suggested = "Augmented Reality · United States"
+stars = 2800
+field = "HCI"
+venues = ["CHI", "UIST", "TEI"]
+country = "United States"
+phrases = ["augmented reality", "muscle stimulation", "tangible interfaces", "digital fabrication", "tangible interface", "virtual reality", "social robot", "social robots", "tangible interaction", "mixed reality", "user interfaces"]
+
+[[region]]
+name = ""
+suggested = "Sliced Wasserstein"
+stars = 2695
+field = "Computer Vision"
+venues = ["CVPR", "NeurIPS", "ICASSP"]
+country = ""
+phrases = ["sliced wasserstein", "optimal transport", "event detection", "domain adaptation", "knowledge distillation", "question answering", "image classification", "point cloud", "deep neural", "neural networks", "graph neural networks", "large language models"]
+
+[[region]]
+name = ""
+suggested = "Australian English"
+stars = 2613
+field = "Speech & Audio"
+venues = ["Interspeech", "ICASSP", "LREC"]
+country = ""
+phrases = ["australian english", "spoken dutch corpus", "dutch corpus", "speech recognition", "automatic speech recognition", "noise reduction", "speaker recognition", "language resources", "word recognition", "spontaneous speech", "robust speech recognition", "speaker verification"]
+
+[[region]]
+name = ""
+suggested = "Speech Coding"
+stars = 2595
+field = "Speech & Audio"
+venues = ["ICASSP", "Interspeech", "Eurospeech"]
+country = ""
+phrases = ["speech coding", "vector quantization", "digital filters", "audio coding", "signal processing", "wideband speech", "echo cancellation", "filter banks", "speech enhancement", "image coding", "bit rate", "acoustic echo cancellation"]
+
+[[region]]
+name = ""
+suggested = "Human-robot Interaction · United States"
+stars = 2589
+field = "HCI"
+venues = ["HRI", "CHI", "ICML"]
+country = "United States"
+phrases = ["human-robot interaction", "social robot", "human-robot collaboration", "human-robot teams", "social robots", "robot-assisted feeding", "assistive robots", "human-robot teaming", "socially assistive", "telepresence robots", "older adults", "mixed reality"]
