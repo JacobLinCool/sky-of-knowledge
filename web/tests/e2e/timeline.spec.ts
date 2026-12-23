@@ -164,6 +164,18 @@ test('a click on the track goes to the conference that the pointer shows', async
   await page.close();
 });
 
+test('on a phone, nothing covers the date while it is dragged', async ({ browser }) => {
+  const { page, bar, slider } = await open(browser, '/', { viewport: { width: 390, height: 844 } });
+  await page.mouse.move(...(await placeOf(slider, 2012)));
+  await expect(bar.locator('.tip')).toBeVisible();
+  await page.mouse.down();
+  await page.mouse.move(...(await placeOf(slider, 2016)), { steps: 3 });
+  expect(yearOf((await state(page)).day)).toBeGreaterThan(2014);
+  await expect(bar.locator('.tip')).toBeHidden();
+  await page.mouse.up();
+  await page.close();
+});
+
 test('a tap on the short track of a phone stays within half a year of the place that was meant', async ({
   browser,
 }) => {

@@ -84,6 +84,25 @@ test('with less motion, opens paused on the largest conference of the last compl
   await page.close();
 });
 
+test('with less motion, the first play begins at the usual start', async ({ browser }) => {
+  const { page, button } = await open(browser, '/', { files: FILES });
+  await button('Play').click();
+  expect(yearOfDay((await state(page)).day)).toBe(2009);
+  expect(await shareOfBusiest(page)).toBeGreaterThan(0.9);
+  await button('Pause').click();
+  // From then on, and from a date that somebody has chosen, playing goes on from there.
+  const { day } = await state(page);
+  await button('Play').click();
+  expect((await state(page)).day - day).toBeLessThan(60);
+  await page.close();
+
+  const chosen = await open(browser, '/', { files: FILES });
+  await chosen.page.keyboard.press('ArrowLeft');
+  await chosen.button('Play').click();
+  expect(yearOfDay((await state(chosen.page)).day)).toBe(2024);
+  await chosen.page.close();
+});
+
 test('takes a speed from the address only if the page offers it', async ({ browser }) => {
   for (const [speed, expected] of [
     ['40', 40],

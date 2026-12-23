@@ -13,6 +13,9 @@
   const REPOSITORY = 'https://github.com/JacobLinCool/sky-of-knowledge';
   const LONG_NAMES: Record<string, string> = {
     nlp: 'Natural language processing',
+    ml: 'Machine learning',
+    vision: 'Computer vision',
+    speech: 'Speech and audio',
     hci: 'Human–computer interaction',
   };
 

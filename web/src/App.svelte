@@ -131,8 +131,13 @@
     if (year) player.seek(dayFromDate(year, month || 1, day || 1));
     // From the end of the data, playing goes back to the start. The first view is chosen for where that leads.
     if (!lessMotion.matches) player.play();
-    if (!year && lessMotion.matches && largest) goToConference(largest);
-    else sky.camera.lookAt(busiestPlace(player.position) ?? [0, 0, -1], USUAL_VIEW);
+    const faceBusiest = () => sky.camera.lookAt(busiestPlace(player!.position) ?? [0, 0, -1], USUAL_VIEW);
+    if (!year && lessMotion.matches && largest) {
+      goToConference(largest);
+      const place = sky.camera.direction;
+      // Somebody who has turned the sky since then keeps their view.
+      player.onFirstPlay = () => sky.camera.angleTo(place) < 0.01 && faceBusiest();
+    } else faceBusiest();
     sky.start();
     // The controls stay for a moment, however long the sky took to load.
     lastInput = performance.now();

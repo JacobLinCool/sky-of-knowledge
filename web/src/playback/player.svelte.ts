@@ -54,6 +54,11 @@ export class Player {
   private readonly usualStart: number;
   private readonly usualEnd: number;
   private stopDay = 0;
+  /**
+   * For a page that opens still, on a day that somebody has not chosen: playing forward then begins where it
+   * usually begins, and calls this. Forgotten as soon as playing begins or the date moves.
+   */
+  onFirstPlay: (() => void) | null = null;
   private readonly firstPaper: number[];
 
   constructor(
@@ -87,9 +92,12 @@ export class Player {
   /** At the very end of the data, playing begins again at the other end of the usual years. */
   play(backwards = false): void {
     this.backwards = backwards;
-    if (this.day === (backwards ? this.clock.firstDay : this.clock.endDay)) {
+    const onFirstPlay = backwards ? null : this.onFirstPlay;
+    this.onFirstPlay = null;
+    if (onFirstPlay || this.day === (backwards ? this.clock.firstDay : this.clock.endDay)) {
       this.seek(backwards ? this.usualEnd : this.opening);
     }
+    onFirstPlay?.();
     this.stopDay = this.stopFor(this.day);
     this.playing = true;
     this.apply();
@@ -129,6 +137,7 @@ export class Player {
     this.day = Math.min(Math.max(day, this.clock.firstDay), this.clock.endDay);
     this.stopDay = this.stopFor(this.day);
     this.visit = null;
+    this.onFirstPlay = null;
     this.sky.speed = this.signedSpeed;
     this.sky.day = this.day;
   }

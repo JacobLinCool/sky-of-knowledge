@@ -222,7 +222,11 @@
     />
     {#if pointed}
       <div class="moving" style:transform={`translateX(${percent(mark)})`}><div class="mark"></div></div>
-      <div class="tip" style:width={`${TIP_WIDTH}px`} style:transform={`translateX(${tipLeft}px)`}>
+      <div
+        class={['tip', { dragging: isDragging }]}
+        style:width={`${TIP_WIDTH}px`}
+        style:transform={`translateX(${tipLeft}px)`}
+      >
         {#if pointed.conference}
           <strong>
             <span class="dot" style:background={FIELD_COLOURS[fields[pointed.conference.field]]}></span>
@@ -367,6 +371,8 @@
     position: absolute;
     inset: 4px 0 20px;
     pointer-events: none;
+    /* In a layer of its own. Otherwise Chrome leaves a thin line behind it on some screens. */
+    will-change: transform;
   }
   .head,
   .mark {
@@ -460,9 +466,12 @@
     cursor: pointer;
     touch-action: manipulation;
   }
-  button:hover {
-    background: rgb(255 255 255 / 8%);
-    color: #fff;
+  /* On a touch screen, a button would stay like this after a tap. */
+  @media (hover: hover) {
+    button:hover {
+      background: rgb(255 255 255 / 8%);
+      color: #fff;
+    }
   }
   button:active {
     background: rgb(255 255 255 / 14%);
@@ -549,6 +558,12 @@
   [aria-checked='true'] .switch::after {
     background: #fff;
     transform: translateX(12px);
+  }
+  /* Here the date and the names of the conferences are above the track, and say the same. */
+  @media (width < 640px), (width < 900px) and (height >= 500px) {
+    .tip.dragging {
+      display: none;
+    }
   }
   @media (prefers-reduced-motion: reduce) {
     .switch::after {
