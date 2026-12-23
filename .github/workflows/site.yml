@@ -9,6 +9,10 @@ on:
 permissions:
   contents: read
 
+# One after the other. Otherwise a run that has fetched the data before an update could publish it after that.
+concurrency:
+  group: site-${{ github.ref }}
+
 jobs:
   pipeline:
     runs-on: ubuntu-latest
@@ -64,8 +68,6 @@ jobs:
     permissions:
       pages: write
       id-token: write
-    concurrency:
-      group: pages
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}

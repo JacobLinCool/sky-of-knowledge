@@ -23,9 +23,9 @@ After [`uv run skymap export`](adding-data.md) and a look at the page with `pnpm
 scripts/publish-data.sh
 ```
 
-The script uploads the files in `web/public/data` and starts the workflow. It needs the
-[GitHub command line tool](https://cli.github.com), logged in with write access. Follow the progress with
-`gh run list --workflow site.yml`.
+The script uploads the files in `web/public/data` to the repository that `origin` names, and starts the workflow. It
+needs Node.js and the [GitHub command line tool](https://cli.github.com), logged in with write access. Follow the
+progress with `gh run list --workflow site.yml`.
 
 Browsers may keep the old page for up to ten minutes.
 

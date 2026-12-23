@@ -49,8 +49,8 @@ Keys: <kbd>space</kbd> plays and pauses, <kbd>←</kbd> and <kbd>→</kbd> go to
 <kbd>/</kbd> starts a search.
 
 > [!NOTE]
-> Many small stars flash on this page. If your system is set to reduce motion, the page starts paused, the camera
-> does not turn by itself, and the flashes are slower and fainter.
+> Many small stars flash on this page. If your system is set to reduce motion, the page starts paused at a recent
+> conference, the camera does not turn by itself, and the flashes are slower and fainter.
 
 ## The papers
 
