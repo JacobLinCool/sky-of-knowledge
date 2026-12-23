@@ -137,17 +137,20 @@ def check_left_out(
     lines = []
     for pid in listed:
         person = same.get(pid, pid)
-        stars, page = found.left_out[person], people.name_page(person)
-        rest = found.stars.filter(pl.col("pid") == page).height
+        stars = found.left_out[person]
+        ids = {person, *(further for further, first in same.items() if first == person)}
+        pages = {people.name_page(each) for each in ids} & set(ambiguous)
+        rest = found.stars.filter(pl.col("pid").is_in(pages))["pid"]
         if not stars:
             lines.append(f"no star has the id {pid}. Look it up: {DBLP}pid/{pid}.html")
         elif person in ambiguous:
             lines.append(
                 f"DBLP marks {pid} as shared by several people. All its stars are left out ({stars})."
             )
-        elif rest and page in ambiguous:
+        elif len(rest):
             lines.append(
-                f"{pid} is left out, but other stars with this name stay ({rest}). They come from {page}, "
+                f"{pid} is left out, but other stars with this name stay ({len(rest)}). They come from "
+                f"{' and '.join(sorted(set(rest)))}, "
                 "which DBLP marks as shared by several people. Some may be the person who asked."
             )
     return [f"{LEFT_OUT.name}: {line}" for line in lines]

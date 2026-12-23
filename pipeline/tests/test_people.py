@@ -181,6 +181,10 @@ def test_the_list_of_people_to_leave_out(tmp_path):
         "http://dblp.org/pid/12/3459\nhttps://dblp.org/pid/x/Example.html?view=by-type#top\n12/3457\n"
     )
     assert load_left_out(path) == ["12/3456-7", "12/3457", "12/3458-1", "12/3459", "x/Example"]
+    for line in ("https://dblp.org/pid/1/1.html https://dblp.org/pid/2/2.html", "1/1, 2/2", "1/1 by e-mail"):
+        path.write_text(line)
+        with pytest.raises(ValueError, match="one id on each line"):
+            load_left_out(path)
 
 
 def leave_out(*listed: str, same: dict[str, str] | None = None) -> tuple[People, list[str]]:
@@ -219,6 +223,13 @@ def test_leaving_out_a_numbered_person_tells_of_the_stars_with_the_same_name():
     assert people.stars["pid"].to_list() == ["2/2", "3/3", "1/1"]
     assert len(lines) == 1 and "other stars with this name stay (1)" in lines[0]
     assert not any(("1/1", 0) == key for key in people.star_of_group), "nor the papers added to that person"
+
+
+def test_the_stars_with_the_same_name_are_told_for_every_id_of_a_person():
+    for listed in ("2/2", "1/1-1"):
+        people, lines = leave_out(listed, same={"1/1-1": "2/2"})
+        assert people.stars["pid"].to_list() == ["3/3", "1/1", "1/1"]
+        assert len(lines) == 1 and "other stars with this name stay (2). They come from 1/1," in lines[0]
 
 
 def test_an_id_that_nobody_has_is_reported():

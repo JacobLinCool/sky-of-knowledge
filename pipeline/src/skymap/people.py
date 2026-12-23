@@ -177,9 +177,10 @@ def join_ids(
 def load_left_out(path: Path = LEFT_OUT) -> list[str]:
     """DBLP ids of the people who asked to be left out, from lines with an id or its address at DBLP."""
     lines = path.read_text().splitlines() if path.exists() else []
-    written = (re.split(r"[#?]", line)[0].strip() for line in lines)
-    ids = (re.sub(r"\.\w+$", "", text.rpartition("/pid/")[2]) for text in written if text)
-    return sorted(set(ids))
+    written = [text for line in lines if (text := re.split(r"[#?]", line)[0].strip())]
+    if unclear := [text for text in written if re.search(r"[\s,;]", text)]:
+        raise ValueError(f"{path.name}: one id on each line, and remarks only after a #: {unclear}")
+    return sorted({re.sub(r"\.\w+$", "", text.rpartition("/pid/")[2]) for text in written})
 
 
 def without_orcids(groups: Iterable[Group]) -> list[Group]:
