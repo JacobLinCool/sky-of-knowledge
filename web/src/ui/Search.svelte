@@ -105,7 +105,7 @@
       case 'person':
         return {
           detail: result.more ? 'Papers not yet assigned to a person' : result.place || 'Institution unknown',
-          count: papersOf(result.papers + result.more),
+          count: papersOf(result.papers),
           colour: FIELD_COLOURS[fields[result.field]],
         };
       case 'institution':

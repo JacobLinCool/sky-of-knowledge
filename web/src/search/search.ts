@@ -55,8 +55,8 @@ const IN_PLACE = 0.5; // found in the institution or country instead of the name
 const JOINED = 0.3; // two typed words are one word of the name
 const PER_EXTRA_WORD = 0.2;
 const OTHER_ORDER = 0.3;
-/** All words of a name were typed without an error. Then even somebody with many papers must not come before. */
-const WHOLE_NAME = 2.5;
+/** The name was typed in full and without an error. Then even somebody with many papers must not come before. */
+const WHOLE_NAME = 3.5;
 const LEFT_OUT = 1.6; // `nycu` for `nymctu`
 const MISSING = 4;
 const ALMOST_FOUND = 2.4;
@@ -68,6 +68,7 @@ const OTHER_NAMES: Record<string, string> = {
   england: 'united kingdom',
   holland: 'netherlands',
 };
+const OTHER_WORDS: Record<string, string> = { nips: 'neurips' };
 
 const MAX_WORDS = 6;
 const MAX_RESULTS = 10;
@@ -84,6 +85,8 @@ interface Entry {
 interface Hit {
   star: number;
   score: number;
+  /** All typed words are words of the name, as they are. */
+  isExact: boolean;
 }
 
 export class SearchIndex {
@@ -96,7 +99,8 @@ export class SearchIndex {
   private readonly wordCount: Uint8Array;
   private readonly bonus: Float32Array;
   private readonly isSkipped: Uint8Array;
-  private readonly lonePapers = new Map<number, number>();
+  /** For the first one of some single papers without a known author: how many more there are, and how many flash. */
+  private readonly lonePapers = new Map<number, { more: number; papers: number }>();
   private readonly others: Entry[];
   private readonly placeWords: string[][];
 
@@ -125,7 +129,8 @@ export class SearchIndex {
         const first = firstOfName.get(name);
         if (first !== undefined) {
           this.isSkipped[star] = 1;
-          this.lonePapers.set(first, (this.lonePapers.get(first) ?? 0) + 1);
+          const lone = this.lonePapers.get(first) ?? { more: 0, papers: data.papers[first] };
+          this.lonePapers.set(first, { more: lone.more + 1, papers: lone.papers + data.papers[star] });
           return;
         }
         firstOfName.set(name, star);
@@ -155,52 +160,71 @@ export class SearchIndex {
   }
 
   find(query: string): Found {
-    const typed = wordsOf(OTHER_NAMES[plain(query).trim()] ?? query).slice(0, MAX_WORDS);
+    const typed = wordsOf(OTHER_NAMES[plain(query).trim()] ?? query)
+      .slice(0, MAX_WORDS)
+      .map((word) => OTHER_WORDS[word] ?? word);
     if (typed.length === 0) return { results: [], onlySimilar: false };
 
-    // Go from strict to loose, and stop as soon as there is enough to show.
+    // Go from strict to loose, and stop as soon as there is enough to show. Names that are only the beginning of
+    // a typed word do not count: with ten people called Tai, nobody would find Taiwan with one letter missing.
+    const fitting = this.findPeople(typed, false, 0, false);
+    const places = this.findOthers(typed, false);
+    const fits = fitting.length + places.length > 0;
     let hits = this.findPeople(typed, false, 0);
-    let others = this.findOthers(typed, false);
-    const fits = hits.length + others.length > 0;
-    if (hits.length + others.length < MAX_RESULTS) {
+    if (fitting.length + places.length < MAX_RESULTS) {
       const looser = [this.findPeople(typed, true, 0)];
       for (let i = 0; i + 1 < typed.length; i++) {
         const joined = [...typed.slice(0, i), typed[i] + typed[i + 1], ...typed.slice(i + 2)];
-        looser.push(this.findPeople(joined, true, JOINED));
+        looser.push(this.findPeople(joined, true, JOINED, false));
       }
       hits = merge([hits, ...looser]);
-      others = this.findOthers(typed, true);
     }
-    if (typed.length > 1 && !fits) hits = merge([hits, this.findPeople(typed, true, 0, true)]);
+    if (typed.length > 1 && !fits) hits = merge([hits, this.findPeople(typed, true, 0, true, true)]);
+
+    // A place that fits only with an error comes after everybody whose name fits as it is.
+    const lastExact = Math.max(-Infinity, ...hits.filter(({ isExact }) => isExact).map(({ score }) => score));
+    const similarPlaces = this.findOthers(typed, true)
+      .filter(({ result }) => !places.some((place) => place.result === result))
+      .map(({ score, result }) => ({ score: Math.max(score, lastExact), result }));
 
     const people = hits.map(({ star, score }) => ({ score, result: this.person(star) }));
-    const all = [...people, ...others].sort((a, b) => a.score - b.score);
+    const all = [...people, ...places, ...similarPlaces].sort((a, b) => a.score - b.score);
     return { results: all.slice(0, MAX_RESULTS).map(({ result }) => result), onlySimilar: !fits };
   }
 
   private person(star: number): Result {
     const { names, papers, field, institution, institutions, countries, country } = this.data;
     const known = institution[star] ? institutions.name[institution[star]] : '';
+    const lone = this.lonePapers.get(star);
     return {
       kind: 'person',
       star,
       name: names[star],
       place: known || (country[star] ? countries[country[star]] : ''),
-      papers: papers[star],
+      papers: lone?.papers ?? papers[star],
       field: field[star],
-      more: this.lonePapers.get(star) ?? 0,
+      more: lone?.more ?? 0,
     };
   }
 
-  /** People whose name, institution and country contain all typed words, or with `mayMiss` all but one. */
-  private findPeople(typed: string[], withErrors: boolean, extraCost: number, mayMiss = false): Hit[] {
+  /**
+   * People whose name, institution and country contain all typed words, or with `mayMiss` all but one. With
+   * `mayBeLonger`, the word of a name can also be the beginning of a typed word.
+   */
+  private findPeople(
+    typed: string[],
+    withErrors: boolean,
+    extraCost: number,
+    mayBeLonger = true,
+    mayMiss = false,
+  ): Hit[] {
     const { found, cost, people, start } = this;
     const touched: number[] = [];
     typed.forEach((word, i) => {
       const bit = 1 << i;
       // Someone called Li Li is in the list of `li` twice, and only they fit when it is typed twice.
       const isRepeated = typed.indexOf(word) < i;
-      const similar = this.similarWords(word, i === typed.length - 1, withErrors, extraCost === 0);
+      const similar = this.similarWords(word, i === typed.length - 1, withErrors, mayBeLonger);
       for (const { id, cost: wordCost } of similar) {
         for (let k = start[id]; k < start[id + 1]; k++) {
           const star = people[k];
@@ -218,8 +242,8 @@ export class SearchIndex {
     for (const star of touched) {
       let score = cost[star] + extraCost - this.bonus[star];
       let missing = all & ~found[star];
-      const isWhole = !missing && score === -this.bonus[star] && this.wordCount[star] === typed.length;
-      if (isWhole && typed.length > 1) score -= WHOLE_NAME;
+      const isExact = !missing && score === -this.bonus[star];
+      if (isExact && typed.length > 1 && this.isWholeName(typed, star)) score -= WHOLE_NAME;
       for (let i = 0; missing >> i; i++) {
         if (!((missing >> i) & 1) || !inPlace[i]) continue;
         const { institutions, countries } = inPlace[i];
@@ -232,12 +256,17 @@ export class SearchIndex {
       if (missing && !(mayMiss && bitCount(missing) === 1)) continue;
       if (missing) score += MISSING - this.likeness(typed[31 - Math.clz32(missing)], star);
       score += PER_EXTRA_WORD * Math.max(0, this.wordCount[star] - typed.length);
-      keepBest(best, { star, score });
+      keepBest(best, { star, score, isExact });
     }
     for (const hit of best) {
       if (!plain(this.data.names[hit.star]).startsWith(typed[0])) hit.score += OTHER_ORDER;
     }
     return best.sort((a, b) => a.score - b.score);
+  }
+
+  private isWholeName(typed: string[], star: number): boolean {
+    if (this.wordCount[star] !== typed.length) return false;
+    return wordsOf(this.data.names[star]).every((word, i) => word === typed[i]);
   }
 
   /** Lowers the cost of a word that was not found but is not far off: `catherine` for Cathy, `xeim` for Xiem. */

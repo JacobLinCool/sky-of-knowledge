@@ -30,13 +30,13 @@ const INSTITUTIONS = [
   'National Yang Ming Chiao Tung University',
 ];
 
-const data: SearchData = {
-  names: PEOPLE.map(([name]) => name),
-  papers: Uint16Array.from(PEOPLE, ([, papers]) => papers),
-  field: new Uint8Array(PEOPLE.length),
-  country: Uint8Array.from(PEOPLE, ([, , place]) => [0, 1, 2, 1][place]),
-  institution: Uint16Array.from(PEOPLE, ([, , place]) => place),
-  isLonePaper: Uint8Array.from(PEOPLE, ([name]) => Number(name === 'Wen Li')),
+const searchData = (people: typeof PEOPLE): SearchData => ({
+  names: people.map(([name]) => name),
+  papers: Uint16Array.from(people, ([, papers]) => papers),
+  field: new Uint8Array(people.length),
+  country: Uint8Array.from(people, ([, , place]) => [0, 1, 2, 1][place]),
+  institution: Uint16Array.from(people, ([, , place]) => place),
+  isLonePaper: Uint8Array.from(people, ([name]) => Number(name === 'Wen Li')),
   countries: ['Unknown', 'Taiwan', 'China', 'United States'],
   institutions: { name: INSTITUTIONS, country: [0, 1, 2, 1] },
   editions: [2020, 2021, 2022, 2023, 2024].map((year, index) => ({
@@ -45,9 +45,9 @@ const data: SearchData = {
     city: 'Online',
     papers: 700,
   })),
-};
-const index = new SearchIndex(data);
-const names = (query: string) => index.find(query).results.map(({ name }) => name);
+});
+const index = new SearchIndex(searchData(PEOPLE));
+const names = (query: string, among = index) => among.find(query).results.map(({ name }) => name);
 const first = (query: string): Result | undefined => index.find(query).results[0];
 
 describe('words', () => {
@@ -99,6 +99,16 @@ describe('search', () => {
     expect(names('Yan Lee')[0]).toBe('Yan Lee');
   });
 
+  test('the same words in another order do not count as the exact name', () => {
+    const both = new SearchIndex(
+      searchData([
+        ['Tesler Wen', 500, 1],
+        ['Wen Tesler', 0, 1],
+      ]),
+    );
+    expect(names('wen tesler', both)).toEqual(['Wen Tesler', 'Tesler Wen']);
+  });
+
   test('people with more papers come first, and the typed order counts', () => {
     expect(names('ming').slice(0, 1)).toEqual(['Ming-hua Tesler']);
     expect(names('tesler ming').indexOf('Tesler Ming')).toBeLessThan(names('tesler ming').indexOf('Ming Tesler'));
@@ -116,7 +126,7 @@ describe('search', () => {
   test('single papers without a known author share one result', () => {
     const found = index.find('wen li').results.filter(({ name }) => name === 'Wen Li');
     expect(found).toHaveLength(1);
-    expect(found[0]).toMatchObject({ kind: 'person', star: 13, papers: 1, more: 2 });
+    expect(found[0]).toMatchObject({ kind: 'person', star: 13, papers: 3, more: 2 });
   });
 
   test('institutions are found by name and by initials', () => {
@@ -128,6 +138,23 @@ describe('search', () => {
   test('countries are found by name and by other names', () => {
     expect(first('taiwan')).toMatchObject({ kind: 'country', id: 1 });
     expect(first('usa')).toMatchObject({ kind: 'country', id: 3 });
+  });
+
+  test('a place with a typing error is found, however many people have a similar name', () => {
+    const people = (name: string, count: number): typeof PEOPLE =>
+      Array.from({ length: count }, (_, i) => [`${name} ${i}`, 0, 1]);
+    // Their name is only the beginning of the typed word.
+    const tai = people('Tai', 20);
+    expect(names('taiwn', new SearchIndex(searchData(tai)))[0]).toBe('Taiwan');
+    // Somebody whose name was typed as it is comes first.
+    const taiwn = new SearchIndex(searchData([...tai, ...people('Taiwn', 5)]));
+    expect(names('taiwn', taiwn).slice(0, 6)).toEqual([...people('Taiwn', 5).map(([name]) => name), 'Taiwan']);
+  });
+
+  test('NeurIPS is also found under its old name', () => {
+    const own = searchData(PEOPLE);
+    own.editions = [{ index: 0, name: 'NeurIPS 2017', city: 'Online', papers: 700 }];
+    expect(names('nips 2017', new SearchIndex(own))).toEqual(['NeurIPS 2017']);
   });
 
   test('a conference gives its latest years, and a year gives only that one', () => {
